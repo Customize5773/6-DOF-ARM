@@ -4,7 +4,7 @@
   <version>0.1.0</version>
   <description>Model URDF/Xacro BCN3D Moveo yang dikembangkan menjadi 6-DOF dengan gripper.</description>
   <maintainer email="Customize5773@users.noreply.github.com">Customize5773</maintainer>
-  <license file="meshes/LICENSE_BCN3D_MOVEO">MIT</license>
+  <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
