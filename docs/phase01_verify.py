@@ -122,6 +122,35 @@ near("arah tool tegak lurus J5", abs(R[2] @ J["J5"][1]), 0, 1e-3)
 near("ujung pelat gripper", (o - wrist) @ R[2], 90.0)
 near("flange 4M2 (90 - 49 pelat)", (o - wrist) @ R[2] - 49, 41.0)
 
+print("FK rantai usulan (bagian 7) pada sudut pose CAD:")
+
+
+def rot(ax, deg):
+    c, s_ = np.cos(np.radians(deg)), np.sin(np.radians(deg))
+    return np.array([[c, 0, s_], [0, 1, 0], [-s_, 0, c]] if ax == "y" else [[c, -s_, 0], [s_, c, 0], [0, 0, 1]])
+
+
+def fk(q2, q3, q4, q5, lateral=0.0):
+    """Titik elbow, wrist center, dan arah tool; J1 = 0; mm."""
+    R2 = rot("y", q2)
+    R3 = R2 @ rot("y", q3)
+    e = np.array([0, 0, 231.5]) + R2 @ [0, 0, 221.12]
+    return e, e + R3 @ [0, lateral, 223.0], R3 @ rot("z", q4) @ rot("y", q5) @ [0, 0, 1]
+
+
+Y = -J["J2"][1]  # frame ROS: Z = atas CAD, Y = sumbu J2, X = depan
+Z = np.array([0, 1.0, 0])
+to_ros = np.array([np.cross(Y, Z), Y, Z])
+base = np.array([shoulder[0], wood_top, shoulder[2]])
+mid_elbow = elbow - ((elbow - shoulder) @ Y) * Y  # buang komponen sepanjang sumbu J3
+cad_elbow, cad_wrist, cad_tool = to_ros @ (mid_elbow - base), to_ros @ (wrist - base), to_ros @ R[2]
+Q = (42.488, 26.782, 8.171, 52.768)
+e, w_off, tool = fk(*Q, lateral=-1.0)
+near("selisih elbow", np.linalg.norm(e - cad_elbow), 0, 0.01)
+near("selisih wrist, lateral 1 mm", np.linalg.norm(w_off - cad_wrist), 0, 0.01)
+near("selisih arah tool", np.linalg.norm(tool - cad_tool), 0, 1e-3)
+near("selisih wrist, model usulan", np.linalg.norm(fk(*Q)[1] - cad_wrist), 1.0, 0.01)
+
 print("Gigi roda (T5):")
 for n, f, h, c, r, want in (("J1 1M1", "Articulation 1/1M1.STL", 12.76, (80, 80), 74.5, 101),
                             ("J2 2M2H", "Articulation 2/2M2H.STL", 41.0, (60, 78.52), 56.0, 77),

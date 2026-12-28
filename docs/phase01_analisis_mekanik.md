@@ -56,14 +56,20 @@ Ketidakcocokan antar-sumber:
 | Link | Part cetak | Aktuator yang menempel |
 |---|---|---|
 | `base_link` (diam) | Papan kayu, 1M2, 1M3, kotak elektronik | Motor J1 |
-| `link1` | 1M1, 2M1 | Dua motor J2 |
-| `link2` (lengan atas) | 2M2H, 2M2M, 3M1 | Motor J3 |
+| `link1` | 1M1, 2M1, tensioner T2M1D dan T2M1I, Tapa 2M1 | Dua motor J2 |
+| `link2` (lengan atas) | 2M2H, 2M2M, 3M1, tensioner T3M1, Tapa 3M1 | Motor J3 |
 | `link3` (forearm) | 3M2, 3M2C | Motor J4 |
-| `link4` | 4M1 | Motor J5 |
+| `link4` | 4M1, tensioner T4M1, Tapa 4M1, Tapa TBB | Motor J5 |
 | `link5` | 4M2, 4M2C | Tidak ada |
 | Gripper | Top/Bottom Plate, 2 gear arm, 2 pivot arm, 2 jari | Servo gripper |
 
 Nama file CAD bisa menyesatkan: "Rotary Plate" (1M2) justru **diam**, dibaut ke papan. Yang berputar adalah 1M1 (manual hal. 33–35).
+
+Bearing [BOM][MAN]:
+
+- Setiap joint J1–J5 ditumpu dua 608ZZ (total 10).
+- J1 juga ditopang delapan rol 625ZZ di tepi 1M2, yang menahan momen guling lengan.
+- Tensioner memakai 624ZZ (J2, J3) dan 623ZZ (J5).
 
 ### Transmisi
 
@@ -100,25 +106,35 @@ Pemeriksaan silang yang sudah dilakukan:
 
 - Tinggi J2 cocok dengan tumpukan part: 66 (sisi bawah 1M1) + 25,5 + 140 = 231,5 mm.
 - J2 ke J3 cocok dengan STL: 78,52 + 142,60 = 221,12 mm.
-- FK pada sudut pose CAD (J2 = 42,49°, J3 = 26,78°, J4 = 8,17°, J5 = 52,77°) menghasilkan titik J3 dan wrist center yang sama dengan CAD, selisih di bawah 0,01 mm.
+- FK dengan panjang link di atas, pada sudut pose CAD (J2 = 42,49°, J3 = 26,78°, J4 = 8,17°, J5 = 52,77°), menghasilkan elbow, wrist center, dan arah tool yang sama dengan CAD. Selisihnya di bawah 0,01 mm **bila offset lateral 1 mm ikut dimasukkan**. Model usulan memakai offset 0, jadi wrist center-nya berbeda 1,00 mm dari CAD.
 
 **Offset 1 mm.** Di CAD, bidang tengah forearm meleset 1,00 mm ke samping. Akibatnya 3M2 menembus dinding 3M1 sebesar 0,25 mm. Bila digeser 1 mm ke tengah, tabrakan hilang dan celah menjadi 0,75 mm per sisi. Ini kesalahan penempatan di CAD, jadi model memakai offset **0**.
 
 ### Rentang gerak
 
-Hasil sapuan tabrakan antar-part padat (STL, bodi motor disederhanakan menjadi kotak). Ini **batas atas geometris**: kabel, belt, dan posisi klem belt belum diperhitungkan. Skrip sapuan hanya sekali pakai dan tidak disimpan di repo. Hasilnya akan diuji ulang di PHASE 05 lewat collision checking MoveIt.
+Ada dua pembatas yang dihitung terpisah:
 
-| Joint | Bebas tabrakan [HIT] | Penghalang | Usulan batas simulasi [EST] |
+- **Tabrakan part padat:** sapuan STL, dengan bodi motor disederhanakan menjadi kotak.
+- **Belt:** roda besar punya sektor tanpa gigi, dan BOM mencantumkan belt potongan 1,8 m. Bila ujung belt dijepit di tepi sektor itu, belt mulai lepas dari roda setelah sudut tertentu. Estimasi ini mengabaikan tensioner, dan posisi klem adalah asumsi.
+
+| Joint | Bebas tabrakan [HIT] | Estimasi belt [EST] | Usulan batas simulasi [EST] |
 |---|---|---|---|
-| J1 | 360°, dengan catatan di bawah | Belt dan kabel, belum dianalisis | ±160° |
-| J2 | −115° … +116° | 2M2 dengan 2M1 | ±110° |
-| J3 | −126° … +126° | 3M2 dengan 3M1 | ±120° |
-| J4 | Tidak disapu, simetri putar | Kabel motor J5 dan gripper | ±170° |
-| J5 (asli) | −109° … +117° | Pelat gripper dan servo dengan 4M1 | ±105° |
+| J1 | 360°, dengan catatan di bawah | ±115° | ±110° |
+| J2 | −115° … +116° | ±85° | ±85° |
+| J3 | −126° … +126° | ±75° | ±75° |
+| J4 | Tidak disapu | Tanpa belt, dibatasi kabel | ±170° |
+| J5 (asli) | −109° … +117° | ±70° | ±70° |
+| J6 (desain) | Bebas berputar bila ada spacer, lihat bagian 6 | Tanpa belt, dibatasi kabel servo gripper | ±150° |
 
-Catatan J1: kotak elektronik (disederhanakan menjadi balok) menyentuh tepi 1M1 di semua sudut, dengan selisih sekitar 0,2 mm. Jarak sebenarnya perlu dicek saat perakitan. Motor J2 lewat sekitar 13 mm di atas motor J1 dan kotak elektronik.
+Pada J2, J3, dan J5, sektor tanpa gigi berada tepat di seberang pulley motor saat pose nol, jadi rentangnya simetris.
 
-Roda J1 punya 95 jarak gigi berurutan dari total 101, jadi ada sektor tanpa gigi. BOM mencantumkan belt potongan 1,8 m, bukan loop tertutup. J1 karena itu kemungkinan besar **tidak bisa berputar kontinu**. Batas ±160° harus dicek terhadap posisi klem belt.
+Catatan J1:
+
+- Estimasi belt J1 paling lemah. Roda J1 punya satu sektor tanpa gigi selebar 13,8°, dan posisinya pada pose CAD tidak cocok dengan asumsi klem di atas. Titik tengah rentang J1 terhadap papan harus diukur.
+- Kotak elektronik (disederhanakan menjadi balok) menyentuh tepi 1M1 dengan selisih sekitar 0,2 mm. Jarak sebenarnya perlu dicek saat perakitan.
+- Motor J2 lewat sekitar 13 mm di atas motor J1 dan kotak elektronik.
+
+Skrip sapuan tabrakan dan pengukuran sektor hanya sekali pakai dan tidak disimpan di repo. Tabrakan akan diuji ulang di PHASE 05 lewat MoveIt.
 
 ## 5. Gripper
 
@@ -164,6 +180,19 @@ Kasus terburuk statis: tool mendatar, lengan beban penuh terhadap J4 dan J5. Asu
 | **A** | 200 g | 0,517 N·m | **240%** | 84% | 31% | 25% |
 | B | 100 g | 0,471 N·m | **218%** | 76% | 31% | 26% |
 | C | 100 g | 0,373 N·m | **173%** | 60% | 29% | 25% |
+
+Rincian untuk opsi A dengan payload 100 g, agar bisa dihitung ulang (torsi = 9,81 × Σ massa × jarak):
+
+| Komponen | Massa [g] | Jarak dari wrist center [mm] |
+|---|---|---|
+| 4M2 + 4M2C | 97 | 4 |
+| Modul J6 (servo 57, adaptor 40, bearing 12) | 109 | 63 |
+| Pelat gripper | 19,5 | 104 |
+| Gear arm | 6 | 110 |
+| Servo gripper | 55 | 122 |
+| Pivot arm | 2 | 130 |
+| Jari | 13 | 141 |
+| Payload | 100 | 170 |
 
 Bila part cetak 100% padat, J4 pada opsi A dengan payload 100 g naik ke 186%. Saat gripper menutup, jari maju hingga 40 mm sehingga beban sebenarnya sedikit lebih besar lagi.
 
@@ -217,7 +246,7 @@ Pose nol adalah **singularitas** (siku lurus, J4 sejajar J6). Planning memerluka
 | Massa motor lain | [EST]. NEMA 14 180 g memakai [motor setara](https://www.pololu.com/product/1209) | Sama |
 | Center of mass dan inersia | Belum dihitung | PHASE 02, dari STL dan massa motor. Beberapa STL tidak tertutup rapat dan harus diperbaiki dulu |
 | Kecepatan maksimum joint | [TBD] | Kurva torsi–kecepatan motor, atau uji pada unit |
-| Batas sudut karena kabel dan belt | [TBD] | Ukur pada unit |
+| Batas sudut karena kabel dan belt | Belt [EST], kabel [TBD] | Ukur pada unit |
 | Friction, damping, backlash | [TBD] | Uji pada unit. Nilai sementara di PHASE 03 |
 | Dimensi modul J6 | [EST] | Gambar teknik aktuator yang dipilih |
 | Sudut tutup gripper | [TBD] | Ukur, atau sapuan tabrakan di PHASE 02 |
@@ -228,7 +257,7 @@ Pose nol adalah **singularitas** (siku lurus, J4 sejajar J6). Planning memerluka
 |---|---|---|
 | Torsi J4 kurang | Robot fisik kehilangan langkah, padahal simulasi terlihat baik | Batas effort asli sebagai opsi, gearbox J4 |
 | NEMA 23 asli dua kali lebih panjang dari CAD | Collision terlalu optimistis | Pakai panjang 112 mm untuk collision |
-| Batas sudut hanya geometris | Kabel atau belt rusak di unit fisik | Ukur sebelum sim-to-real |
+| Batas sudut belum diukur | Kabel atau belt rusak di unit fisik | Ukur sebelum sim-to-real |
 | STL punya hingga 240 ribu segitiga | Gazebo dan MoveIt lambat | Sederhanakan mesh collision di PHASE 02 |
 | Grasp dengan kontak murni sering tidak stabil | Pick-and-place gagal | Putuskan metode grasp di PHASE 07 |
 | **ROS belum siap** | PHASE 02 tidak bisa diuji | Lihat bawah |
@@ -238,7 +267,7 @@ Pose nol adalah **singularitas** (siku lurus, J4 sejajar J6). Planning memerluka
 | Kriteria PHASE 01 | Status |
 |---|---|
 | Lima sumbu asli punya posisi dan arah dari CAD | ✅ `phase01_verify.py` |
-| FK pose nol mereproduksi pose CAD, selisih < 0,1 mm | ✅ < 0,01 mm |
+| FK rantai usulan cocok dengan pose CAD | ✅ < 0,01 mm, di luar koreksi lateral 1,00 mm yang disengaja |
 | Rasio transmisi J1–J5 diketahui | ✅ Rasio planetary perlu konfirmasi di unit |
 | Setiap part cetak lengan dipetakan ke satu link | ✅ Bagian 3 |
 | Opsi J6 dibandingkan dengan perhitungan beban dan celah | ✅ Opsi A, B, C. Opsi D dan E hanya kualitatif |
