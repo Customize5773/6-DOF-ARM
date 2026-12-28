@@ -7,7 +7,7 @@
 # lower/upper [EST] nilai terkecil antara sapuan tabrakan dan estimasi belt
 # effort   [HIT] torsi tahan ideal motor x rasio transmisi
 # velocity [EST] motor stepper 200 rpm dibagi rasio, maksimum 2.0 rad/s
-# acceleration [HIT] rad/s2, aman bila semua joint bergerak bersamaan tanpa beban (docs/analisis_matlab.md)
+# acceleration [HIT] rad/s2, untuk simulasi: 80% torsi tahan, semua joint bersamaan, tanpa beban (docs/analisis_matlab.md)
 # damping  [EST] N·m·s/rad, ukur di unit fisik
 # friction [EST] N·m, sekitar 1-6% effort (gripper 0,4%), ukur di unit fisik.
 #          Untuk J4 tanpa gearbox 0.05 itu 23% dari 0.216, jadi pesimistis.

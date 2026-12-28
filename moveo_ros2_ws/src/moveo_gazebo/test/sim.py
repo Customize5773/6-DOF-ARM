@@ -11,6 +11,7 @@ import rclpy
 import yaml
 from ament_index_python.packages import get_package_share_directory
 from control_msgs.action import FollowJointTrajectory, ParallelGripperCommand
+from control_msgs.msg import JointTrajectoryControllerState
 from rclpy.action import ActionClient
 from rclpy.duration import Duration
 from rclpy.executors import SingleThreadedExecutor
@@ -26,6 +27,13 @@ UPRIGHT = [0.0] * 6
 STANDBY = [0, 0.5236, 1.0472, 0, 1.0472, 0]
 
 
+def duration(start, end):
+    """Durasi gerak kubik diam-ke-diam pada 90% batas kecepatan dan batas percepatan."""
+    d = np.abs(np.array(start) - end)
+    v, a = (np.array([JOINTS[j][k] for j in ARM]) for k in ("velocity", "acceleration"))
+    return max((1.5 * d / (0.9 * v)).max(), np.sqrt(6 * d / a).max(), 0.2)
+
+
 class Sim:
     def __init__(self, domain, log, *args):
         self.env = {**os.environ, "ROS_DOMAIN_ID": str(domain), "GZ_PARTITION": f"moveo_test_{domain}"}
@@ -39,6 +47,9 @@ class Sim:
         self.executor.add_node(self.node)
         self.samples = []
         self.node.create_subscription(JointState, "/joint_states", self.on_state, 100)
+        self.lag = []  # galat posisi J1-J6 terhadap trajectory
+        self.node.create_subscription(JointTrajectoryControllerState, "/arm_controller/controller_state",
+                                      lambda m: self.lag.append(m.error.positions), 100)
         self.arm = ActionClient(self.node, FollowJointTrajectory, "/arm_controller/follow_joint_trajectory")
         self.gripper = ActionClient(self.node, ParallelGripperCommand, "/gripper_controller/gripper_cmd")
 
@@ -75,16 +86,18 @@ class Sim:
         return self.wait(handle.get_result_async()).result
 
     def move(self, pose, seconds=None):
-        """Gerak kubik ke pose. Durasi bawaan mengikuti batas kecepatan dan percepatan. Hasil: error_code."""
-        if seconds is None:
-            _, q, _ = self.record(0.01)
-            d = np.abs(q[-1][self.column(ARM)] - pose)
-            v, a = (np.array([JOINTS[j][k] for j in ARM]) for k in ("velocity", "acceleration"))
-            seconds = max((1.5 * d / (0.9 * v)).max(), np.sqrt(6 * d / a).max(), 0.2)
+        """Gerak ke satu pose, diam di akhir. Durasi bawaan mengikuti batas joint. Hasil: error_code."""
+        _, q, _ = self.record(0.01)
+        return self.follow([(pose, [0.0] * 6, seconds or duration(q[-1][self.column(ARM)], pose))])
+
+    def follow(self, points):
+        """points: (posisi, kecepatan, detik sejak mulai)."""
         goal = FollowJointTrajectory.Goal()
         goal.trajectory.joint_names = ARM
-        goal.trajectory.points = [JointTrajectoryPoint(positions=[float(x) for x in pose], velocities=[0.0] * 6,
-                                                       time_from_start=Duration(seconds=float(seconds)).to_msg())]
+        goal.trajectory.points = [
+            JointTrajectoryPoint(positions=[float(x) for x in p], velocities=[float(x) for x in v],
+                                 time_from_start=Duration(seconds=float(t)).to_msg()) for p, v, t in points]
+        self.lag = []
         return self.send(self.arm, goal).error_code
 
     def grip(self, angle):

@@ -1,8 +1,16 @@
 #!/usr/bin/env bash
 # Jalankan perintah di ROS 2 Jazzy lewat Docker. ROS di host (Humble) tidak disentuh.
+#   docker/moveo.sh analisis      # analisis MATLAB lewat Octave, grafik ke docs/img/matlab
 #   docker/moveo.sh build | test | display [arg launch] | sim [arg launch] | <perintah apa pun>
 set -euo pipefail
 ws="$(cd "$(dirname "${BASH_SOURCE[0]}")/../moveo_ros2_ws" && pwd)"
+if [[ "${1:-}" == analisis ]]; then
+    root="$(dirname "$ws")"
+    docker build -q -t moveo-octave "$root/matlab" >/dev/null
+    exec docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$root:$root" -w "$root/matlab" moveo-octave \
+        octave-cli --no-gui --eval "warning('off', 'Octave:gnuplot-graphics'); graphics_toolkit gnuplot; analisis_moveo();"
+fi
+
 # Tag mengikuti isi Dockerfile, sehingga image dibangun ulang hanya bila Dockerfile berubah
 image="moveo-jazzy:$(sha1sum "$ws/../docker/Dockerfile" | cut -c1-12)"
 docker image inspect "$image" >/dev/null 2>&1 || docker build -t "$image" "$ws/../docker"

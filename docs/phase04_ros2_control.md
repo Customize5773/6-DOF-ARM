@@ -77,20 +77,21 @@ Uji otomatis: `docker/moveo.sh test`.
 |---|---|---|
 | Tiga controller aktif, semua joint ada di `/joint_states` | Ya | ✅ |
 | Enam joint mengikuti gerak besar bersamaan | Galat akhir di bawah 0,0004 rad, tidak melewati target | ✅ |
+| Trajectory 24 titik tanpa berhenti, sampai 90% batas kecepatan | Tertinggal sampai 0,030 rad (jeda sekitar 20 ms), bentuk lintasan meleset 0,0003 rad | ✅ |
 | J1 tidak lagi melewati target (PHASE 03: 0,06 rad) | Selesai dengan batas percepatan | ✅ |
 | Umpan balik effort J2 pada lengan mendatar | 7,35 N·m, hitungan 7,33 N·m | ✅ |
 | Batas posisi: J1 diminta ke 3,0 rad | Berhenti di 1,899 rad, goal gagal | ✅ |
 | Batas kecepatan: J3 diminta 1 rad dalam 0,3 s | Puncak 0,83 rad/s dari batas 0,9, goal gagal | ✅ |
-| Batas effort: J4 motor asli 0,216 N·m ke pose terberat | Goal dibatalkan karena torsi kurang | ✅ |
+| Batas effort: gerak yang sama ke pose J4 terberat | 2,0 N·m sampai, motor asli 0,216 N·m dibatalkan | ✅ |
 | Menabrak papan dan meja | Goal dibatalkan, lengan diam, lalu bisa kembali tegak | ✅ |
 | Gripper buka-tutup, keenam joint-nya serempak | Selisih antar-joint di bawah 10⁻⁹ rad | ✅ |
 | Uji fisika PHASE 03 dengan controller baru | Semua lulus | ✅ |
 | Dicoba di komputer ini dengan GUI | | ⏳ Menunggu percobaan pengguna |
 
-Uji J4 motor asli dijalankan manual, tidak termasuk test otomatis.
-
 ## Yang perlu diingat
 
+- **Effort kadang melonjak satu sampel**, di J1 bisa sampai batas torsi 3,57 N·m. Pemicunya siklus controller yang tidak rata (lihat butir jeda di bawah). Bentuk lintasan tidak terpengaruh, tetapi effort perlu difilter bila dipakai untuk mendeteksi kontak.
 - **`effort` di `/joint_states` bukan torsi motor penuh.** Perbandingan dengan model MATLAB menunjukkan isinya hanya gravitasi + Coriolis. Percepatan, gesekan, dan redaman tidak ikut.
+- **Lengan tertinggal sekitar 20 ms dari trajectory.** Jeda ini sama untuk semua joint, jadi bentuk lintasannya terjaga. Menaikkan `position_proportional_gain` plugin Gazebo memang memperkecilnya, tetapi memunculkan sentakan sampai 1,4× batas kecepatan. Pemicunya siklus controller yang tidak rata (0–4 ms, seharusnya 2 ms) karena waktu simulasi dikirim lewat topic `/clock` [UJI]. Jadi nilai bawaan 0,1 dipertahankan.
 - **Gaya jepit masih belum realistis.** Tiap joint gripper mengikuti `gripper_joint` dengan torsi 1,27 N·m sendiri-sendiri. Ini urusan PHASE 07, dengan pembanding 17 N per jari dari analisis MATLAB.
-- **Batas percepatan dihitung tanpa beban.** Dengan benda di gripper, J5 yang paling dulu kewalahan.
+- **Batas percepatan hanya untuk simulasi:** dihitung dari torsi tahan dan tanpa beban. Dengan benda di gripper, J5 yang paling dulu kewalahan.

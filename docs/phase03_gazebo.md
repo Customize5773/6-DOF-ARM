@@ -14,7 +14,7 @@ Label: [HIT] dihitung, [UJI] diukur di simulasi, [EST] asumsi yang harus diukur 
 | `urdf/moveo_gazebo.urdf.xacro` | `moveo_description` ditambah plugin ros2_control, self-collision, dan gesekan jari |
 | `config/gui.config` | Tampilan GUI dengan kamera dekat robot |
 | `launch/sim.launch.py` | Gazebo, spawn robot, robot_state_publisher, bridge |
-| `test/test_physics.py` | Sebelas uji fisika tanpa GUI |
+| `test/test_physics.py` | Uji fisika tanpa GUI |
 
 Meja diletakkan di sisi kiri robot (+Y) dengan permukaan z = 0,04 m. Papan dasar robot sudah menempati x sampai 0,37 m. Untuk jepitan tegak dari atas pada tinggi itu, jangkauannya hanya cincin radius 0,348–0,428 m [HIT], sehingga kedua benda diletakkan pada radius 0,388 m.
 
@@ -104,6 +104,8 @@ docker/moveo.sh test
 | Jendela 3D hitam atau sangat lambat | Akselerasi GPU tidak sampai ke container. Cek `/dev/dri` |
 
 ## Acceptance criteria
+
+Hasil saat PHASE 03, dengan penahan joint sementara. Sejak PHASE 04, gerak yang menabrak dibatalkan controller.
 
 | Kriteria | Hasil [UJI] | Status |
 |---|---|---|

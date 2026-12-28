@@ -1,13 +1,19 @@
 # Analisis MATLAB: Kinematika, Torsi, dan Percepatan
 
-Skrip: [`matlab/analisis_moveo.m`](../matlab/analisis_moveo.m). Data dibaca langsung dari `joints.yaml` dan `inertials.yaml` yang juga dipakai URDF. Kalau data robot diubah, jalankan ulang skrip dan grafiknya ikut berubah.
+Skrip: [`matlab/analisis_moveo.m`](../matlab/analisis_moveo.m). Data dibaca langsung dari `joints.yaml` dan `inertials.yaml` yang juga dipakai URDF. Kalau data robot diubah, jalankan ulang skrip dan grafiknya ikut berubah. Rekaman Gazebo juga perlu dibuat ulang (bagian 7), kalau tidak skrip memberi peringatan.
 
 ```matlab
 cd matlab
 hasil = analisis_moveo();
 ```
 
-Tidak perlu toolbox. Skrip ini **dijalankan dan diuji di GNU Octave**, karena MATLAB tidak terpasang di komputer pengembangan. Di MATLAB sendiri belum dicoba.
+Tidak perlu toolbox. Tanpa MATLAB, jalankan lewat GNU Octave dari folder repo:
+
+```bash
+docker/moveo.sh analisis
+```
+
+Skrip ini **diuji di Octave**, karena MATLAB tidak terpasang di komputer pengembangan. Di MATLAB sendiri belum dicoba.
 
 Label: [HIT] dihitung, [UJI] diukur di Gazebo, [EST] asumsi. Semua massa, gesekan, dan redaman masih [EST], jadi hasil di bawah ikut berubah bila robot fisik sudah ditimbang dan diukur.
 
@@ -19,7 +25,7 @@ Label: [HIT] dihitung, [UJI] diukur di Gazebo, [EST] asumsi. Semua massa, geseka
 | J4 motor asli mogok di 1,22 rad. Gazebo: 1,20 rad [UJI] | Dua hitungan terpisah cocok, jadi gearbox J4 memang perlu |
 | **J1 membatasi percepatan: 7,1 rad/s²** | Dipakai di PHASE 04 |
 | Pose tegak dan J5 = 0 adalah singularitas | MoveIt (PHASE 05) perlu mulai dari pose siaga, bukan pose tegak |
-| Torsi model cocok dengan Gazebo: selisih RMS ≤ 0,02% torsi motor | Massa, pusat massa, dan kinematika di simulator benar terhadap model |
+| Torsi model cocok dengan Gazebo: selisih median ≤ 0,02% torsi motor | Massa, pusat massa, dan kinematika di simulator benar terhadap model |
 | Gaya jepit ideal kubus 30 mm: 17 N per jari | Pembanding untuk PHASE 07. Ini torsi stall tanpa rugi gesekan |
 
 ## 1. Pose dan ruang kerja
@@ -51,6 +57,8 @@ Determinan Jacobian di wrist center: |det J| = L₂·L₃·|sin J3 · sin J5|·r
 
 Syarat yang dipakai: semua joint dipercepat bersamaan, tanda paling merugikan, pada 80% torsi motor, dengan plafon 10 rad/s². Hasilnya diuji ulang dengan dinamika lengkap pada 2000 kondisi acak: torsi puncak 81%, tanpa beban di gripper.
 
+Angka ini berlaku untuk simulasi. Hitungannya memakai torsi **tahan**, padahal torsi stepper turun saat berputar. Untuk robot fisik, kurva torsi-kecepatan motor harus dicek dulu.
+
 ![Batas percepatan](img/matlab/08_percepatan.png)
 ![Torsi sepanjang gerak](img/matlab/09_torsi_gerak.png)
 
@@ -68,11 +76,17 @@ Satu gerak enam joint direkam dari Gazebo ke `matlab/gerak_gazebo.csv`, lalu tor
 
 `effort` yang dilaporkan Gazebo ternyata hanya gravitasi + Coriolis. Ini terlihat karena model dengan suku gesekan atau percepatan meleset 1–12%, sedangkan tanpa keduanya keenam joint cocok sekaligus. Jadi grafik ini membuktikan gravitasi dan Coriolis, **bukan** suku percepatan. Suku itu baru diperiksa lewat keseimbangan energi di dalam skrip.
 
-Rekaman bisa dibuat ulang dengan `moveo_gazebo/test/record_motion.py`.
+Pada rekaman ulang, `effort` bisa melonjak satu sampel, terutama di J1. Penyebabnya ada di [PHASE 04](phase04_ros2_control.md), dan karena itu yang dibandingkan adalah median.
+
+Rekaman ulang:
+
+```bash
+docker/moveo.sh bash -c 'python3 src/moveo_gazebo/test/record_motion.py' > matlab/gerak_gazebo.csv
+```
 
 ## Cara hitungan diperiksa
 
-Skrip berhenti dengan error bila salah satu ini gagal:
+Skrip berhenti dengan error bila salah satu dari lima pemeriksaan pertama gagal. Dua yang terakhir hanya memberi peringatan.
 
 - FK pose nol sama dengan tinggi `tool0` di URDF.
 - Torsi gravitasi sama dengan turunan energi potensial.
@@ -80,4 +94,4 @@ Skrip berhenti dengan error bila salah satu ini gagal:
 - Matriks inersia simetris dan definit positif.
 - Determinan Jacobian numerik sama dengan rumus analitis.
 - Torsi model selisih kurang dari 0,5% terhadap rekaman Gazebo.
-- Sudut mogok J4 selisih kurang dari 0,03 rad dari Gazebo.
+- Sudut mogok J4 selisih kurang dari 0,03 rad dari hasil Gazebo di PHASE 03 (1,199 rad).
