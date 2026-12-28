@@ -86,11 +86,12 @@ Uji otomatis: `docker/moveo.sh test`.
 | Menabrak papan dan meja | Goal dibatalkan, lengan diam, lalu bisa kembali tegak | ✅ |
 | Gripper buka-tutup, keenam joint-nya serempak | Selisih antar-joint di bawah 10⁻⁹ rad | ✅ |
 | Uji fisika PHASE 03 dengan controller baru | Semua lulus | ✅ |
-| Dicoba di komputer ini dengan GUI | | ⏳ Menunggu percobaan pengguna |
+| Perintah lengan dan gripper di atas, dijalankan pengguna | Keduanya `SUCCEEDED` | ✅ |
 
 ## Yang perlu diingat
 
 - **Effort kadang melonjak satu sampel**, di J1 bisa sampai batas torsi 3,57 N·m. Pemicunya siklus controller yang tidak rata (lihat butir jeda di bawah). Bentuk lintasan tidak terpengaruh, tetapi effort perlu difilter bila dipakai untuk mendeteksi kontak.
+- **Abaikan `effort` pada jawaban action gripper.** Nilainya bisa ngawur, misalnya 1,3·10²¹³. Pakai `/joint_states`.
 - **`effort` di `/joint_states` bukan torsi motor penuh.** Perbandingan dengan model MATLAB menunjukkan isinya hanya gravitasi + Coriolis. Percepatan, gesekan, dan redaman tidak ikut.
 - **Lengan tertinggal sekitar 20 ms dari trajectory.** Jeda ini sama untuk semua joint, jadi bentuk lintasannya terjaga. Menaikkan `position_proportional_gain` plugin Gazebo memang memperkecilnya, tetapi memunculkan sentakan sampai 1,4× batas kecepatan. Pemicunya siklus controller yang tidak rata (0–4 ms, seharusnya 2 ms) karena waktu simulasi dikirim lewat topic `/clock` [UJI]. Jadi nilai bawaan 0,1 dipertahankan.
 - **Gaya jepit masih belum realistis.** Tiap joint gripper mengikuti `gripper_joint` dengan torsi 1,27 N·m sendiri-sendiri. Ini urusan PHASE 07, dengan pembanding 17 N per jari dari analisis MATLAB.

@@ -7,6 +7,14 @@ cd matlab
 hasil = analisis_moveo();
 ```
 
+Di Windows, ambil dulu repo-nya, lalu jalankan dua baris di atas dari folder `6-DOF-ARM`:
+
+```bat
+git clone https://github.com/Customize5773/6-DOF-ARM.git
+```
+
+Seluruh repo diperlukan, bukan hanya file `.m`, karena data robot dibaca dari `moveo_ros2_ws`. Skrip menimpa PNG di `docs/img/matlab`.
+
 Tidak perlu toolbox. Tanpa MATLAB, jalankan lewat GNU Octave dari folder repo:
 
 ```bash
