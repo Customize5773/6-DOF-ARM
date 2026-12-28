@@ -126,6 +126,6 @@ docker/moveo.sh test
 | Menabrak meja | Tertahan 0,25 rad dari target, diam, lalu kembali normal | ✅ |
 | Benda diam di meja selama semua uji | Bergeser 0,000 mm | ✅ |
 | Real-time factor | Sekitar 1,0 | ✅ |
-| Tampil di komputer ini dengan GUI | Baru diuji di layar virtual | ⏳ Menunggu percobaan pengguna |
+| Tampil di komputer ini dengan GUI | Robot stabil di layar komputer ini | ✅ Dikonfirmasi pengguna |
 
 Saat lengan menabrak, J5 yang mengalah karena torsinya paling kecil. Di robot fisik itu berarti motor J5 kehilangan langkah.
