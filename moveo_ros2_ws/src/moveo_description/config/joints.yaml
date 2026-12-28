@@ -7,17 +7,18 @@
 # lower/upper [EST] nilai terkecil antara sapuan tabrakan dan estimasi belt
 # effort   [HIT] torsi tahan ideal motor x rasio transmisi
 # velocity [EST] motor stepper 200 rpm dibagi rasio, maksimum 2.0 rad/s
+# acceleration [HIT] rad/s2, aman bila semua joint bergerak bersamaan tanpa beban (docs/analisis_matlab.md)
 # damping  [EST] N·m·s/rad, ukur di unit fisik
 # friction [EST] N·m, sekitar 1-6% effort (gripper 0,4%), ukur di unit fisik.
 #          Untuk J4 tanpa gearbox 0.05 itu 23% dari 0.216, jadi pesimistis.
 
-joint_1: {xyz: [0, 0, 0],       axis: [0, 0, 1], lower: -1.92, upper: 1.92, effort: 3.57, damping: 0.2, friction: 0.2, velocity: 2.0}   # ±110°
-joint_2: {xyz: [0, 0, 0.2315],  axis: [0, 1, 0], lower: -1.48, upper: 1.48, effort: 30.2, damping: 1.0, friction: 1.0, velocity: 2.0}   # ±85°
-joint_3: {xyz: [0, 0, 0.22112], axis: [0, 1, 0], lower: -1.31, upper: 1.31, effort: 8.7, damping: 0.5, friction: 0.4, velocity: 0.9}   # ±75°
-joint_4: {xyz: [0, 0, 0.2230],  axis: [0, 0, 1], lower: -2.97, upper: 2.97, effort: 2.0, damping: 0.05, friction: 0.05, velocity: 2.0,   # ±170°
+joint_1: {xyz: [0, 0, 0],       axis: [0, 0, 1], lower: -1.92, upper: 1.92, effort: 3.57, damping: 0.2, friction: 0.2, velocity: 2.0, acceleration: 7.0}   # ±110°
+joint_2: {xyz: [0, 0, 0.2315],  axis: [0, 1, 0], lower: -1.48, upper: 1.48, effort: 30.2, damping: 1.0, friction: 1.0, velocity: 2.0, acceleration: 9.0}   # ±85°
+joint_3: {xyz: [0, 0, 0.22112], axis: [0, 1, 0], lower: -1.31, upper: 1.31, effort: 8.7, damping: 0.5, friction: 0.4, velocity: 0.9, acceleration: 9.0}   # ±75°
+joint_4: {xyz: [0, 0, 0.2230],  axis: [0, 0, 1], lower: -2.97, upper: 2.97, effort: 2.0, damping: 0.05, friction: 0.05, velocity: 2.0, acceleration: 9.0,   # ±170°
           effort_ungeared: 0.216}   # motor asli 1:1, dipakai bila j4_geared:=false
-joint_5: {xyz: [0, 0, 0],       axis: [0, 1, 0], lower: -1.22, upper: 1.22, effort: 0.618, damping: 0.05, friction: 0.03, velocity: 2.0}   # ±70°
-joint_6: {xyz: [0, 0, 0.041],   axis: [0, 0, 1], lower: -2.62, upper: 2.62, effort: 1.4, damping: 0.02, friction: 0.02, velocity: 2.0}   # ±150°, smart servo
+joint_5: {xyz: [0, 0, 0],       axis: [0, 1, 0], lower: -1.22, upper: 1.22, effort: 0.618, damping: 0.05, friction: 0.03, velocity: 2.0, acceleration: 9.0}   # ±70°
+joint_6: {xyz: [0, 0, 0.041],   axis: [0, 0, 1], lower: -2.62, upper: 2.62, effort: 1.4, damping: 0.02, friction: 0.02, velocity: 2.0, acceleration: 9.0}   # ±150°, smart servo
 
 tool0: {xyz: [0, 0, 0.045]}     # [EST] spacer 5 mm + servo 34 mm + flange keluaran 6 mm
 

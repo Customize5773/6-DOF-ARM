@@ -12,7 +12,7 @@ bases=(--build-base .jazzy/build --install-base .jazzy/install)
 name=()
 case "${1:-shell}" in
     build) shift; set -- colcon --log-base .jazzy/log build --symlink-install "${bases[@]}" "$@" ;;
-    test) set -- bash -c "colcon --log-base .jazzy/log test ${bases[*]} && colcon test-result --test-result-base .jazzy/build --verbose" ;;
+    test) set -- bash -c "colcon --log-base .jazzy/log test ${bases[*]} --ctest-args -j 2 && colcon test-result --test-result-base .jazzy/build --verbose" ;;
     display) shift; set -- ros2 launch moveo_description display.launch.py "$@" ;;
     sim) shift; name=(--name moveo-sim); set -- ros2 launch moveo_gazebo sim.launch.py "$@" ;;
     shell) set -- bash ;;

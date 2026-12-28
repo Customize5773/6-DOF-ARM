@@ -205,6 +205,28 @@ text(6, hasil.jepit_kubus+8, sprintf('Kubus 30 mm: %.0f N per jari', hasil.jepit
 xlim([0 80]);  ylim([0 110]);  rapi('Gaya jepit ideal pada torsi stall', 'Bukaan [mm]', 'Gaya per jari [N]');
 simpan(f, gbr, '10_gripper');
 
+%% ------------------------------------------------------------------ 11. model terhadap Gazebo
+% Effort dari Gazebo ternyata hanya gravitasi + Coriolis. Percepatan, gesekan, dan redaman tidak ikut,
+% jadi model di sini juga dihitung tanpa ketiganya.
+g = dlmread(fullfile(akar, 'matlab', 'gerak_gazebo.csv'), ',');   % dari moveo_gazebo/test/record_motion.py
+t = g(:,1);  Q = g(:,2:7)';  V = g(:,8:13)';  ukur = g(:,14:19)';  model = zeros(size(ukur));
+for k = 2:numel(t)-1
+    model(:,k) = rnea(m, Q(:,k), V(:,k), nol, 9.81);
+end
+hasil.selisih_gazebo = sqrt(mean((model(:,2:end-1) - ukur(:,2:end-1)).^2, 2)) ./ m.eff;
+f = gambar(960, 520);
+for j = 1:6
+    subplot(2,3,j);  hold on;
+    h1 = plot(t(2:end-1), ukur(j,2:end-1), '-', 'Color', w(2), 'LineWidth', 5);
+    h2 = plot(t(2:end-1), model(j,2:end-1), '-', 'Color', w(1), 'LineWidth', 2);
+    xlim([0 t(end)]);  if j > 3, sx = 'Waktu [s]'; else, sx = ''; end
+    rapi(sprintf('J%d: selisih RMS %.2f%%', j, 100*hasil.selisih_gazebo(j)), sx, 'Torsi [N·m]');
+    if j == 2, legend([h1 h2], {'Gazebo', 'Model MATLAB'}, 'Location', 'northeast'); end
+end
+simpan(f, gbr, '11_model_vs_gazebo');
+fprintf('\nSelisih RMS torsi model terhadap Gazebo [%% torsi motor]: %s\n', sprintf('%.2f  ', 100*hasil.selisih_gazebo));
+assert(max(hasil.selisih_gazebo) < 0.005, 'model tidak cocok dengan Gazebo');
+
 %% ------------------------------------------------------------------ ringkasan
 fprintf('\nJangkauan ujung jari: %.0f mm\n', 1000*hasil.jangkauan);
 fprintf('Joint  gravitasi 0/100/200 g [N·m]   torsi motor   payload 50%% [g]   percepatan [rad/s2]\n');

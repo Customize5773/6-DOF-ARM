@@ -3,43 +3,27 @@
 <robot name="moveo" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:include filename="$(find moveo_description)/urdf/moveo.urdf.xacro"/>
 
-  <!--
-    Penahan joint sementara untuk PHASE 03, diganti gz_ros2_control di PHASE 04.
-    Mode kecepatan meniru stepper: posisi ditahan selama beban di bawah effort joint.
-    Perintah dibatasi 95% batas kecepatan: tepat di batas, constraint DART bentrok dan joint melewati target.
-  -->
-  <xacro:arg name="hold" default="true"/>
-  <xacro:macro name="hold" params="joint master:=''">
-    <xacro:property name="m" value="${master or joint}"/>
-    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
-      <joint_name>${joint}</joint_name>
-      <topic>/moveo/${m}/cmd</topic>
-      <use_velocity_commands>true</use_velocity_commands>
-      <cmd_max>${0.95 * J[m]['velocity']}</cmd_max>
-    </plugin>
-  </xacro:macro>
+  <xacro:include filename="$(find moveo_control)/urdf/moveo_control.xacro"/>
 
-  <gazebo>
-    <self_collide>true</self_collide>
-    <xacro:if value="$(arg hold)">
-      <xacro:hold joint="joint_1"/>
-      <xacro:hold joint="joint_2"/>
-      <xacro:hold joint="joint_3"/>
-      <xacro:hold joint="joint_4"/>
-      <xacro:hold joint="joint_5"/>
-      <xacro:hold joint="joint_6"/>
-      <xacro:hold joint="gripper_joint"/>
-      <!-- DART tidak menjalankan mimic, jadi tiap joint gripper digerakkan dengan perintah yang sama -->
-      <xacro:hold joint="left_gear_joint" master="gripper_joint"/>
-      <xacro:hold joint="left_pivot_joint" master="gripper_joint"/>
-      <xacro:hold joint="right_pivot_joint" master="gripper_joint"/>
-      <xacro:hold joint="left_finger_joint" master="gripper_joint"/>
-      <xacro:hold joint="right_finger_joint" master="gripper_joint"/>
-    </xacro:if>
-    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
-      <topic>/moveo/joint_states</topic>
-    </plugin>
-  </gazebo>
+  <!-- control:=false: tanpa controller, lengan jatuh oleh gravitasi (dipakai uji fisika) -->
+  <xacro:arg name="control" default="true"/>
+  <xacro:if value="$(arg control)">
+    <xacro:moveo_ros2_control plugin="gz_ros2_control/GazeboSimSystem"/>
+    <gazebo>
+      <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(find moveo_control)/config/controllers.yaml</parameters>
+      </plugin>
+    </gazebo>
+  </xacro:if>
+  <xacro:unless value="$(arg control)">
+    <gazebo>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+        <topic>/moveo/joint_states</topic>
+      </plugin>
+    </gazebo>
+  </xacro:unless>
+
+  <gazebo><self_collide>true</self_collide></gazebo>
 
   <!--
     Self-collision aktif, kecuali pasangan gripper yang memang bersinggungan di CAD:

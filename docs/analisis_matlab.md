@@ -19,6 +19,7 @@ Label: [HIT] dihitung, [UJI] diukur di Gazebo, [EST] asumsi. Semua massa, geseka
 | J4 motor asli mogok di 1,22 rad. Gazebo: 1,20 rad [UJI] | Dua hitungan terpisah cocok, jadi gearbox J4 memang perlu |
 | **J1 membatasi percepatan: 7,1 rad/s²** | Dipakai di PHASE 04 |
 | Pose tegak dan J5 = 0 adalah singularitas | MoveIt (PHASE 05) perlu mulai dari pose siaga, bukan pose tegak |
+| Torsi model cocok dengan Gazebo: selisih RMS ≤ 0,02% torsi motor | Massa, pusat massa, dan kinematika di simulator benar terhadap model |
 | Gaya jepit ideal kubus 30 mm: 17 N per jari | Pembanding untuk PHASE 07. Ini torsi stall tanpa rugi gesekan |
 
 ## 1. Pose dan ruang kerja
@@ -59,6 +60,16 @@ Grafik terakhir adalah satu gerak besar enam joint bersamaan selama 3,5 detik de
 
 ![Bukaan dan gaya jepit](img/matlab/10_gripper.png)
 
+## 7. Model dibandingkan dengan Gazebo
+
+Satu gerak enam joint direkam dari Gazebo ke `matlab/gerak_gazebo.csv`, lalu torsinya dihitung ulang dengan model MATLAB pada posisi dan kecepatan yang sama.
+
+![Model terhadap Gazebo](img/matlab/11_model_vs_gazebo.png)
+
+`effort` yang dilaporkan Gazebo ternyata hanya gravitasi + Coriolis. Ini terlihat karena model dengan suku gesekan atau percepatan meleset 1–12%, sedangkan tanpa keduanya keenam joint cocok sekaligus. Jadi grafik ini membuktikan gravitasi dan Coriolis, **bukan** suku percepatan. Suku itu baru diperiksa lewat keseimbangan energi di dalam skrip.
+
+Rekaman bisa dibuat ulang dengan `moveo_gazebo/test/record_motion.py`.
+
 ## Cara hitungan diperiksa
 
 Skrip berhenti dengan error bila salah satu ini gagal:
@@ -68,4 +79,5 @@ Skrip berhenti dengan error bila salah satu ini gagal:
 - Daya aktuator sama dengan laju energi total, yang juga menguji suku Coriolis.
 - Matriks inersia simetris dan definit positif.
 - Determinan Jacobian numerik sama dengan rumus analitis.
+- Torsi model selisih kurang dari 0,5% terhadap rekaman Gazebo.
 - Sudut mogok J4 selisih kurang dari 0,03 rad dari Gazebo.

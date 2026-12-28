@@ -11,8 +11,7 @@ Label: [HIT] dihitung, [UJI] diukur di simulasi, [EST] asumsi yang harus diukur 
 | Berkas | Isi |
 |---|---|
 | `worlds/moveo.sdf` | Lantai, meja, kubus 30 mm (30 g), silinder Ø30×50 mm (40 g), gravitasi, langkah 1 ms |
-| `urdf/moveo_gazebo.urdf.xacro` | `moveo_description` ditambah penahan joint, self-collision, dan gesekan jari |
-| `config/bridge.yaml` | Jembatan topic Gazebo dan ROS 2 |
+| `urdf/moveo_gazebo.urdf.xacro` | `moveo_description` ditambah plugin ros2_control, self-collision, dan gesekan jari |
 | `config/gui.config` | Tampilan GUI dengan kamera dekat robot |
 | `launch/sim.launch.py` | Gazebo, spawn robot, robot_state_publisher, bridge |
 | `test/test_physics.py` | Sebelas uji fisika tanpa GUI |
@@ -43,9 +42,9 @@ Angka ini statis, dicari dengan optimasi atas semua joint, dan tanpa beban di gr
 
 **J4 dengan motor asli (0,216 N·m) tidak cukup.** Pada pose terburuk, gravitasi ditambah gesekan 0,05 N·m [EST] melebihi torsi motor. Di simulasi, J4 mogok di 1,20 rad saat diminta ke 1,78 rad [UJI], sedangkan versi 2,0 N·m mencapai semua target. Ini mendukung pilihan J4 dengan gearbox.
 
-## Penahan joint sementara
+## Penggerak joint
 
-Tanpa penggerak, lengan jatuh. Di phase ini setiap joint ditahan plugin `JointPositionController` milik Gazebo dalam mode kecepatan, yang mirip stepper: posisi ditahan selama beban di bawah effort joint. PHASE 04 menggantinya dengan `gz_ros2_control`. Argumen `hold:=false` mematikan penahan.
+Tanpa penggerak, lengan jatuh. Saat phase ini dikerjakan, joint ditahan plugin sementara. Sejak [PHASE 04](phase04_ros2_control.md) penggeraknya `gz_ros2_control`. Argumen `control:=false` menjalankan robot tanpa penggerak.
 
 DART tidak mendukung joint mimic. Saat robot di-spawn, log menampilkan `[Err] ... does not support mimic constraints`. Pesan ini **sudah diantisipasi**: keenam joint gripper digerakkan dengan perintah yang sama. Akibatnya tiap joint gripper punya torsi 1,27 N·m sendiri, sehingga gaya jepit di simulasi **belum realistis**. Ini harus dibereskan sebelum PHASE 07.
 
@@ -89,16 +88,7 @@ docker/moveo.sh sim                 # tambahkan gui:=false untuk tanpa jendela
 
 Yang diharapkan: robot berdiri tegak dan diam, meja di sisinya dengan kubus merah dan silinder hijau, real-time factor mendekati 100%.
 
-Untuk menggerakkan robot, jalankan ini di terminal kedua:
-
-```bash
-docker exec -it $(docker ps -qf name=moveo-sim) bash
-source /opt/ros/jazzy/setup.bash
-ros2 topic pub --once /moveo/joint_2/cmd std_msgs/msg/Float64 "data: 0.52"
-ros2 topic pub --once /moveo/joint_3/cmd std_msgs/msg/Float64 "data: 1.05"
-ros2 topic pub --once /moveo/joint_5/cmd std_msgs/msg/Float64 "data: 1.05"
-ros2 topic pub --once /moveo/gripper_joint/cmd std_msgs/msg/Float64 "data: 1.0"
-```
+Cara menggerakkan robot ada di [PHASE 04](phase04_ros2_control.md).
 
 Uji otomatis, sekitar satu menit:
 
@@ -109,7 +99,7 @@ docker/moveo.sh test
 | Gejala | Penyebab |
 |---|---|
 | `package 'moveo_gazebo' not found` | `docker/moveo.sh build` belum dijalankan |
-| Robot langsung jatuh | `hold:=false`, atau plugin penahan gagal dimuat. Baca log Gazebo |
+| Robot langsung jatuh | `control:=false`, atau controller gagal aktif. Baca log |
 | Robot tidak terlihat, tetapi ada di Entity Tree | Mesh tidak ditemukan. `GZ_SIM_RESOURCE_PATH` diatur oleh launch file, jadi jangan menjalankan `gz sim` langsung |
 | Jendela 3D hitam atau sangat lambat | Akselerasi GPU tidak sampai ke container. Cek `/dev/dri` |
 
@@ -120,7 +110,7 @@ docker/moveo.sh test
 | Diam di pose tegak, siaga, dan mendatar | Galat dan getaran di bawah 10⁻¹² rad | ✅ |
 | Torsi motor cukup menahan gravitasi | Cadangan minimal 3,3× untuk konfigurasi default. J4 tanpa gearbox tidak memenuhi | ✅ |
 | Massa dan inersia yang dimuat Gazebo | Total 12,295 kg sama dengan URDF, `gripper_base` menyatu ke `link_6`, semua inersia valid | ✅ |
-| Kontrol negatif: tanpa penahan, gravitasi miring 45° | Lengan jatuh, berhenti, tetap dalam batas joint | ✅ |
+| Kontrol negatif: tanpa penggerak, gravitasi miring 45° | Lengan jatuh, berhenti, tetap dalam batas joint | ✅ |
 | Keenam joint gripper bergerak bersama | Galat di bawah 0,005 rad pada empat gerakan buka-tutup | ✅ |
 | Menabrak papan dasar (self-collision) | Tertahan 0,50 rad dari target, diam, lalu kembali normal | ✅ |
 | Menabrak meja | Tertahan 0,25 rad dari target, diam, lalu kembali normal | ✅ |
