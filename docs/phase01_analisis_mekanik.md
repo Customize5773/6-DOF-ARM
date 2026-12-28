@@ -260,9 +260,9 @@ Pose nol adalah **singularitas** (siku lurus, J4 sejajar J6). Planning memerluka
 | Batas sudut belum diukur | Kabel atau belt rusak di unit fisik | Ukur sebelum sim-to-real |
 | STL punya hingga 240 ribu segitiga | Gazebo dan MoveIt lambat | Sederhanakan mesh collision di PHASE 02 |
 | Grasp dengan kontak murni sering tidak stabil | Pick-and-place gagal | Putuskan metode grasp di PHASE 07 |
-| **ROS belum siap** | PHASE 02 tidak bisa diuji | Lihat bawah |
+| ROS host adalah Humble, bukan Jazzy | Moveo tidak bisa jalan langsung di host | Docker, lihat bawah |
 
-**Lingkungan.** Komputer ini memakai Ubuntu 24.04, tetapi yang terpasang ROS 2 **Humble** untuk 22.04, dan `ros2` gagal berjalan (`No module named 'rclpy._rclpy_pybind11'`). `ros2.list` juga masih menunjuk ke `jammy`. Paket Jazzy untuk `noble` sudah saya cek tersedia: `desktop`, `moveit`, `ros-gz`, `gz-ros2-control`, `ros2-controllers`. Pasangan Jazzy dan Harmonic [didukung resmi oleh gz_ros2_control](https://github.com/ros-controls/gz_ros2_control/tree/jazzy). Tidak ada yang saya ubah di sistem.
+**Lingkungan.** Komputer ini memakai Ubuntu 24.04 dengan ROS 2 **Humble**, yang hanya berjalan lewat Python 3.10 dan dipakai proyek lain. Humble harus tetap terpasang, jadi Jazzy untuk Moveo dijalankan di Docker (lihat PHASE 02). Paket Jazzy untuk `noble` sudah saya cek tersedia: `desktop`, `moveit`, `ros-gz`, `gz-ros2-control`, `ros2-controllers`. Pasangan Jazzy dan Harmonic [didukung resmi oleh gz_ros2_control](https://github.com/ros-controls/gz_ros2_control/tree/jazzy). Tidak ada yang saya ubah di sistem.
 
 | Kriteria PHASE 01 | Status |
 |---|---|

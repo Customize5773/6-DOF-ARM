@@ -62,53 +62,32 @@ Tiap link dipotong per daerah, lalu tiap potongan dibuat convex hull. Celah garp
 - Sumbu kiri dan kanan dibuat berlawanan, sehingga semua `multiplier` mimic bernilai 1. PHASE 01 menuliskannya sebagai −1, hasil geraknya sama.
 - Pivot arm hanya mengikuti dan tidak menahan jari, karena URDF tidak mendukung rantai tertutup.
 
-## Memasang ROS 2 Jazzy
+## Menjalankan
 
-Komputer ini berisi 402 paket Humble untuk Ubuntu 22.04 yang tidak bisa berjalan di 24.04. Langkah 1 menghapusnya. Simulasi `apt` pada 29 Desember 2026 menunjukkan hanya 402 paket `ros-humble-*` itu yang terhapus, tetapi tetap periksa daftarnya sebelum menjawab `Y`.
+**Jangan menghapus Humble dari komputer ini.** Humble dipakai proyek lain lewat Python 3.10. Jazzy untuk Moveo berjalan di Docker, jadi paket, repository apt, dan `.bashrc` di host tidak berubah.
 
-```bash
-# 1. Hapus Humble yang rusak
-sudo apt remove 'ros-humble-*'
-sed -i 's#^source /opt/ros/humble/setup.bash#source /opt/ros/jazzy/setup.bash#' ~/.bashrc
-
-# 2. Arahkan repository ke Ubuntu 24.04
-sudo sed -i 's/ jammy main/ noble main/' /etc/apt/sources.list.d/ros2.list
-sudo apt update
-
-# 3. Pasang Jazzy
-sudo apt install ros-jazzy-desktop ros-jazzy-xacro ros-jazzy-joint-state-publisher-gui \
-  liburdfdom-tools python3-colcon-common-extensions
-source /opt/ros/jazzy/setup.bash
-```
-
-## Build dan jalankan
-
-Dari `~/6-DOF-ARM/moveo_ros2_ws`:
+Dari root repo:
 
 ```bash
-colcon build --symlink-install
-source install/setup.bash
-ros2 launch moveo_description display.launch.py
+docker/moveo.sh build      # pertama kali juga membuat image, sekitar 2 GB
+docker/moveo.sh test
+docker/moveo.sh display    # RViz dan slider. Tambahkan j4_geared:=false untuk motor J4 asli
+docker/moveo.sh            # shell Jazzy untuk perintah lain
 ```
+
+Jangan memakai `colcon` atau `ros2` langsung di terminal host, karena keduanya memakai Humble.
 
 Yang diharapkan: RViz menampilkan robot tegak dengan *Global Status: Ok*, dan jendela slider berisi **tujuh** joint, yaitu `joint_1` sampai `joint_6` dan `gripper_joint`. Slider J2, J3, dan J5 ke arah positif mencondongkan lengan ke +X.
 
-Pengujian:
-
-```bash
-colcon test && colcon test-result --verbose
-ros2 run tf2_ros tf2_echo world tool0     # saat launch berjalan, pose nol: z = 0,842
-```
-
 | Gejala | Penyebab |
 |---|---|
-| `No module named 'rclpy._rclpy_pybind11'` | Terminal masih memakai Humble. Buka terminal baru setelah langkah 1 |
-| `package 'moveo_description' not found` | `source install/setup.bash` belum dijalankan |
+| `No module named 'rclpy._rclpy_pybind11'` | Perintah dijalankan di host dengan Humble. Pakai `docker/moveo.sh` |
+| `package 'moveo_description' not found` | `docker/moveo.sh build` belum dijalankan |
 | Robot tidak muncul, "No transform" | `joint_state_publisher` tidak berjalan |
 
 ## Acceptance criteria
 
-Diuji di container resmi `ros:jazzy`, karena Jazzy belum terpasang di komputer ini.
+Diuji di container Docker berbasis `ros:jazzy`.
 
 | Kriteria | Status |
 |---|---|
@@ -120,7 +99,7 @@ Diuji di container resmi `ros:jazzy`, karena Jazzy belum terpasang di komputer i
 | Inersia semua link valid secara fisik | ✅ |
 | Model collision bebas tabrakan di rentang tiap joint | ✅ |
 | Tampil benar di RViz 2 dengan TF yang sesuai | ✅ Tangkapan layar di atas |
-| Jalan di komputer ini dengan slider | ⏳ Setelah Jazzy dipasang |
+| Jalan di komputer ini dengan slider | ⏳ Menunggu percobaan pengguna lewat `docker/moveo.sh display` |
 
 Catatan: di RViz, bodi motor dan papan tampil hampir hitam walau materialnya cokelat. Penyebabnya belum ditemukan dan hanya memengaruhi tampilan.
 
