@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<!-- Model moveo_description ditambah hal khusus Gazebo -->
+<robot name="moveo" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find moveo_description)/urdf/moveo.urdf.xacro"/>
+
+  <!--
+    Penahan joint sementara untuk PHASE 03, diganti gz_ros2_control di PHASE 04.
+    Mode kecepatan meniru stepper: posisi ditahan selama beban di bawah effort joint.
+    Perintah dibatasi 95% batas kecepatan: tepat di batas, constraint DART bentrok dan joint melewati target.
+  -->
+  <xacro:arg name="hold" default="true"/>
+  <xacro:macro name="hold" params="joint master:=''">
+    <xacro:property name="m" value="${master or joint}"/>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>${joint}</joint_name>
+      <topic>/moveo/${m}/cmd</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>${0.95 * J[m]['velocity']}</cmd_max>
+    </plugin>
+  </xacro:macro>
+
+  <gazebo>
+    <self_collide>true</self_collide>
+    <xacro:if value="$(arg hold)">
+      <xacro:hold joint="joint_1"/>
+      <xacro:hold joint="joint_2"/>
+      <xacro:hold joint="joint_3"/>
+      <xacro:hold joint="joint_4"/>
+      <xacro:hold joint="joint_5"/>
+      <xacro:hold joint="joint_6"/>
+      <xacro:hold joint="gripper_joint"/>
+      <!-- DART tidak menjalankan mimic, jadi tiap joint gripper digerakkan dengan perintah yang sama -->
+      <xacro:hold joint="left_gear_joint" master="gripper_joint"/>
+      <xacro:hold joint="left_pivot_joint" master="gripper_joint"/>
+      <xacro:hold joint="right_pivot_joint" master="gripper_joint"/>
+      <xacro:hold joint="left_finger_joint" master="gripper_joint"/>
+      <xacro:hold joint="right_finger_joint" master="gripper_joint"/>
+    </xacro:if>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/moveo/joint_states</topic>
+    </plugin>
+  </gazebo>
+
+  <!--
+    Self-collision aktif, kecuali pasangan gripper yang memang bersinggungan di CAD:
+    gear kiri-gear kanan, pivot-jari, pivot-gear di sisi yang sama. Dua benda bertabrakan bila bit-nya beririsan.
+  -->
+  <xacro:macro name="bitmask" params="link mask">
+    <gazebo reference="${link}">
+      <collision><surface><contact><collide_bitmask>${mask}</collide_bitmask></contact></surface></collision>
+    </gazebo>
+  </xacro:macro>
+  <xacro:bitmask link="left_gear" mask="1"/>
+  <xacro:bitmask link="right_gear" mask="2"/>
+  <xacro:bitmask link="left_pivot" mask="4"/>
+  <xacro:bitmask link="right_pivot" mask="8"/>
+  <xacro:bitmask link="left_finger" mask="${65535 - 4}"/>
+  <xacro:bitmask link="right_finger" mask="${65535 - 8}"/>
+
+  <!-- Karet/plastik jari [EST] -->
+  <xacro:macro name="finger_friction" params="link">
+    <gazebo reference="${link}"><mu1>1.0</mu1><mu2>1.0</mu2></gazebo>
+  </xacro:macro>
+  <xacro:finger_friction link="left_finger"/>
+  <xacro:finger_friction link="right_finger"/>
+</robot>

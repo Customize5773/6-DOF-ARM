@@ -1,16 +1,20 @@
 #!/usr/bin/env bash
 # Jalankan perintah di ROS 2 Jazzy lewat Docker. ROS di host (Humble) tidak disentuh.
-#   docker/moveo.sh build | test | display [arg launch] | <perintah apa pun>
+#   docker/moveo.sh build | test | display [arg launch] | sim [arg launch] | <perintah apa pun>
 set -euo pipefail
 ws="$(cd "$(dirname "${BASH_SOURCE[0]}")/../moveo_ros2_ws" && pwd)"
-docker image inspect moveo-jazzy >/dev/null 2>&1 || docker build -t moveo-jazzy "$ws/../docker"
+# Tag mengikuti isi Dockerfile, sehingga image dibangun ulang hanya bila Dockerfile berubah
+image="moveo-jazzy:$(sha1sum "$ws/../docker/Dockerfile" | cut -c1-12)"
+docker image inspect "$image" >/dev/null 2>&1 || docker build -t "$image" "$ws/../docker"
 
 # Hasil build Jazzy dipisah dari build/ dan install/ milik host
 bases=(--build-base .jazzy/build --install-base .jazzy/install)
+name=()
 case "${1:-shell}" in
     build) shift; set -- colcon --log-base .jazzy/log build --symlink-install "${bases[@]}" "$@" ;;
     test) set -- bash -c "colcon --log-base .jazzy/log test ${bases[*]} && colcon test-result --test-result-base .jazzy/build --verbose" ;;
     display) shift; set -- ros2 launch moveo_description display.launch.py "$@" ;;
+    sim) shift; name=(--name moveo-sim); set -- ros2 launch moveo_gazebo sim.launch.py "$@" ;;
     shell) set -- bash ;;
 esac
 
@@ -26,7 +30,7 @@ if [[ -d /dev/dri ]]; then
     opts+=(--device /dev/dri)
     for g in $(stat -c %g /dev/dri/* | sort -u); do opts+=(--group-add "$g"); done
 fi
-exec docker run "${opts[@]}" moveo-jazzy bash -c '
+exec docker run "${opts[@]}" "${name[@]}" "$image" bash -c '
     source /opt/ros/jazzy/setup.bash
     [[ -f .jazzy/install/local_setup.bash ]] && source .jazzy/install/local_setup.bash
     exec "$@"' _ "$@"

@@ -14,6 +14,7 @@
       <axis xyz="${axis} 0 0"/>
       <limit lower="${J['gripper_joint']['lower']}" upper="${J['gripper_joint']['upper']}"
              effort="${J['gripper_joint']['effort']}" velocity="${J['gripper_joint']['velocity']}"/>
+      <dynamics damping="${J['gripper_joint']['damping']}" friction="${J['gripper_joint']['friction']}"/>
       <xacro:if value="${mimic}"><mimic joint="gripper_joint"/></xacro:if>
     </joint>
   </xacro:macro>

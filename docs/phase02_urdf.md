@@ -58,7 +58,7 @@ Tiap link dipotong per daerah, lalu tiap potongan dibuat convex hull. Celah garp
 
 ## Gripper
 
-- Rentang 0–1,53 rad. Pada 0 bukaan 80 mm, pada 1,53 rad sekitar 3 mm. Ujung jari baru bersentuhan di 91° [HIT].
+- Rentang kerja 0–1,53 rad (batas bawah URDF −0,02). Pada 0 bukaan 80 mm, pada 1,53 rad sekitar 3 mm. Ujung jari baru bersentuhan di 91° [HIT].
 - Sumbu kiri dan kanan dibuat berlawanan, sehingga semua `multiplier` mimic bernilai 1. PHASE 01 menuliskannya sebagai −1, hasil geraknya sama.
 - Pivot arm hanya mengikuti dan tidak menahan jari, karena URDF tidak mendukung rantai tertutup.
 
@@ -99,11 +99,11 @@ Diuji di container Docker berbasis `ros:jazzy`.
 | Inersia semua link valid secara fisik | ✅ |
 | Model collision bebas tabrakan di rentang tiap joint | ✅ |
 | Tampil benar di RViz 2 dengan TF yang sesuai | ✅ Tangkapan layar di atas |
-| Jalan di komputer ini dengan slider | ⏳ Menunggu percobaan pengguna lewat `docker/moveo.sh display` |
+| Jalan di komputer ini dengan slider | ✅ Dikonfirmasi pengguna |
 
 Catatan: di RViz, bodi motor dan papan tampil hampir hitam walau materialnya cokelat. Penyebabnya belum ditemukan dan hanya memengaruhi tampilan.
 
-## Untuk PHASE 03
+## Perubahan di PHASE 03
 
-- Friction dan damping belum diisi.
-- Gear, pivot arm, dan jari hanya 1–6 g. Benda seringan ini bisa membuat simulasi Gazebo bergetar, jadi harus diuji lebih dulu.
+- Damping dan friction [EST] ditambahkan.
+- Batas bawah gripper menjadi −0,02 rad karena joint yang diam tepat di batasnya macet di Gazebo. Alasannya ada di [PHASE 03](phase03_gazebo.md).

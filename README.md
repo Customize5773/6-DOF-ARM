@@ -8,7 +8,8 @@ Desain mekanik asli: [BCN3D Moveo](https://github.com/BCN3D/BCN3D-Moveo) (MIT, �
 |---|---|
 | 01 Analisis mekanik dan desain 6-DOF | [Selesai](docs/phase01_analisis_mekanik.md) |
 | 02 URDF/Xacro | [Selesai, lulus uji di container Jazzy](docs/phase02_urdf.md) |
-| 03–08 | Belum dimulai |
+| 03 World dan fisika Gazebo | [Lulus uji otomatis](docs/phase03_gazebo.md) |
+| 04–08 | Belum dimulai |
 
 ## Lisensi
 

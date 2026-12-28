@@ -10,6 +10,7 @@
       <axis xyz="${j['axis'][0]} ${j['axis'][1]} ${j['axis'][2]}"/>
       <limit lower="${j['lower']}" upper="${j['upper']}" velocity="${j['velocity']}"
              effort="${effort if effort != '' else j['effort']}"/>
+      <dynamics damping="${j['damping']}" friction="${j['friction']}"/>
     </joint>
   </xacro:macro>
 
