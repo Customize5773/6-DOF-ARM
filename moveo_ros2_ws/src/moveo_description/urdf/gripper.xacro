@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!--
+  Gripper parallelogram Moveo, terpisah dari enam DOF lengan.
+  Satu joint aktif (gripper_joint, gear kanan yang terhubung ke servo). Lima joint lain mimic.
+  URDF tidak mendukung rantai tertutup, jadi pivot arm hanya mengikuti dan tidak menahan jari.
+  q = 0 terbuka 80 mm, q naik = menutup. Sumbu kiri dan kanan berlawanan sehingga semua multiplier 1.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="gripper_revolute" params="name parent child xyz axis mimic:=true">
+    <joint name="${name}" type="revolute">
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+      <origin xyz="${xyz}"/>
+      <axis xyz="${axis} 0 0"/>
+      <limit lower="${J['gripper_joint']['lower']}" upper="${J['gripper_joint']['upper']}"
+             effort="${J['gripper_joint']['effort']}" velocity="${J['gripper_joint']['velocity']}"/>
+      <xacro:if value="${mimic}"><mimic joint="gripper_joint"/></xacro:if>
+    </joint>
+  </xacro:macro>
+
+  <!-- s: +1 kiri, -1 kanan. Jarak poros [CAD]: gear 14 mm, pivot 7 mm, lengan 40 mm -->
+  <xacro:macro name="gripper_side" params="side s gear_joint mimic">
+    <xacro:mesh_link name="${side}_gear" material="printed_blue"/>
+    <xacro:mesh_link name="${side}_pivot" material="printed_blue"/>
+    <xacro:mesh_link name="${side}_finger" material="printed_light"/>
+    <xacro:gripper_revolute name="${gear_joint}" parent="gripper_base" child="${side}_gear"
+                            xyz="0 ${s*0.014} 0.024" axis="${s}" mimic="${mimic}"/>
+    <xacro:gripper_revolute name="${side}_pivot_joint" parent="gripper_base" child="${side}_pivot"
+                            xyz="0 ${s*0.007} 0.044" axis="${s}"/>
+    <xacro:gripper_revolute name="${side}_finger_joint" parent="${side}_gear" child="${side}_finger"
+                            xyz="0 ${s*0.040} 0" axis="${-s}"/>
+  </xacro:macro>
+
+  <xacro:macro name="moveo_gripper" params="parent">
+    <xacro:mesh_link name="gripper_base" hardware="true"/>
+    <joint name="gripper_base_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="gripper_base"/>
+    </joint>
+    <xacro:gripper_side side="right" s="${-1}" gear_joint="gripper_joint" mimic="false"/>
+    <xacro:gripper_side side="left" s="${1}" gear_joint="left_gear_joint" mimic="true"/>
+  </xacro:macro>
+</robot>

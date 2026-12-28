@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!-- Titik masuk. Contoh: xacro moveo.urdf.xacro j4_geared:=false -->
+<robot name="moveo" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- true: J4 dengan gearbox (2,0 N·m). false: motor asli 1:1 (0,216 N·m) -->
+  <xacro:arg name="j4_geared" default="true"/>
+
+  <xacro:include filename="common.xacro"/>
+  <xacro:include filename="arm.xacro"/>
+  <xacro:include filename="gripper.xacro"/>
+
+  <link name="world"/>
+  <!-- Kaki meja kayu setinggi 80 mm; base_link berada di permukaan papan -->
+  <joint name="world_joint" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.08"/>
+  </joint>
+
+  <xacro:moveo_arm j4_geared="$(arg j4_geared)"/>
+  <xacro:moveo_gripper parent="tool0"/>
+</robot>

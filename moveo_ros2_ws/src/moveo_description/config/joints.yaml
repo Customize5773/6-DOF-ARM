@@ -1,0 +1,22 @@
+# Satu-satunya sumber data joint. Dipakai Xacro dan scripts/build_meshes.py.
+# Satuan: meter, radian, N·m, rad/s.
+# [CAD] diukur dari file resmi  [HIT] dihitung  [EST] asumsi, ukur sebelum dipakai di robot fisik
+# Rincian: docs/phase01_analisis_mekanik.md
+#
+# xyz      [CAD], kecuali joint_6 yang merupakan desain proyek ini
+# lower/upper [EST] nilai terkecil antara sapuan tabrakan dan estimasi belt
+# effort   [HIT] torsi tahan ideal motor x rasio transmisi
+# velocity [EST] motor stepper 200 rpm dibagi rasio, maksimum 2.0 rad/s
+
+joint_1: {xyz: [0, 0, 0],       axis: [0, 0, 1], lower: -1.92, upper: 1.92, effort: 3.57,  velocity: 2.0}   # ±110°
+joint_2: {xyz: [0, 0, 0.2315],  axis: [0, 1, 0], lower: -1.48, upper: 1.48, effort: 30.2,  velocity: 2.0}   # ±85°
+joint_3: {xyz: [0, 0, 0.22112], axis: [0, 1, 0], lower: -1.31, upper: 1.31, effort: 8.7,   velocity: 0.9}   # ±75°
+joint_4: {xyz: [0, 0, 0.2230],  axis: [0, 0, 1], lower: -2.97, upper: 2.97, effort: 2.0,   velocity: 2.0,   # ±170°
+          effort_ungeared: 0.216}   # motor asli 1:1, dipakai bila j4_geared:=false
+joint_5: {xyz: [0, 0, 0],       axis: [0, 1, 0], lower: -1.22, upper: 1.22, effort: 0.618, velocity: 2.0}   # ±70°
+joint_6: {xyz: [0, 0, 0.041],   axis: [0, 0, 1], lower: -2.62, upper: 2.62, effort: 1.4,   velocity: 2.0}   # ±150°, smart servo
+
+tool0: {xyz: [0, 0, 0.045]}     # [EST] spacer 5 mm + servo 34 mm + flange keluaran 6 mm
+
+# 0 = terbuka 80 mm, 1.53 rad (88°) = hampir rapat. Bukaan = 80·cos(q) mm. Batas atas dari sapuan tabrakan.
+gripper_joint: {lower: 0.0, upper: 1.53, effort: 1.27, velocity: 2.0}   # servo 13 kg·cm [BOM], velocity [EST]

@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!-- Lengan 6-DOF. J1-J5 berasal dari Moveo asli, J6 adalah tambahan proyek ini. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="arm_joint" params="name parent child effort:=''">
+    <xacro:property name="j" value="${J[name]}"/>
+    <joint name="${name}" type="revolute">
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+      <origin xyz="${j['xyz'][0]} ${j['xyz'][1]} ${j['xyz'][2]}"/>
+      <axis xyz="${j['axis'][0]} ${j['axis'][1]} ${j['axis'][2]}"/>
+      <limit lower="${j['lower']}" upper="${j['upper']}" velocity="${j['velocity']}"
+             effort="${effort if effort != '' else j['effort']}"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="moveo_arm" params="j4_geared:=true">
+    <xacro:mesh_link name="base_link" material="printed_light" hardware="true"/>
+    <xacro:mesh_link name="link_1" hardware="true"/>
+    <xacro:mesh_link name="link_2" material="printed_light" hardware="true"/>
+    <xacro:mesh_link name="link_3" hardware="true"/>
+    <xacro:mesh_link name="link_4" material="printed_light" hardware="true"/>
+    <xacro:mesh_link name="link_5" hardware="true"/>
+    <xacro:mesh_link name="link_6" printed="false" hardware="true"/>
+    <link name="tool0"/>
+
+    <xacro:arm_joint name="joint_1" parent="base_link" child="link_1"/>
+    <xacro:arm_joint name="joint_2" parent="link_1" child="link_2"/>
+    <xacro:arm_joint name="joint_3" parent="link_2" child="link_3"/>
+    <xacro:arm_joint name="joint_4" parent="link_3" child="link_4"
+                     effort="${J['joint_4']['effort'] if j4_geared else J['joint_4']['effort_ungeared']}"/>
+    <xacro:arm_joint name="joint_5" parent="link_4" child="link_5"/>
+    <xacro:arm_joint name="joint_6" parent="link_5" child="link_6"/>
+
+    <joint name="tool0_joint" type="fixed">
+      <parent link="link_6"/>
+      <child link="tool0"/>
+      <origin xyz="${J['tool0']['xyz'][0]} ${J['tool0']['xyz'][1]} ${J['tool0']['xyz'][2]}"/>
+    </joint>
+  </xacro:macro>
+</robot>

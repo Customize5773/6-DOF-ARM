@@ -1,6 +1,6 @@
 # PHASE 01: Analisis Mekanik dan Desain 6-DOF
 
-Status: **menunggu persetujuan** desain J6 dan pose nol (bagian 9). Belum ada URDF.
+Status: **disetujui** 29 Desember 2026. Lanjutannya ada di [PHASE 02](phase02_urdf.md).
 
 Sumber: [BCN3D/BCN3D-Moveo](https://github.com/BCN3D/BCN3D-Moveo), commit `0866a92` (3 Okt 2016), lisensi MIT.
 
@@ -141,7 +141,7 @@ Skrip sapuan tabrakan dan pengukuran sektor hanya sekali pakai dan tidak disimpa
 Gripper terpisah dari enam DOF lengan. Mekanismenya satu servo, dua gear arm yang bertautan, dan dua pivot arm.
 
 - Jarak antar-poros gear arm dan pivot arm sama-sama 40 mm. Titik tetap dan titik geraknya bergeser dengan vektor yang sama (7, 20 mm), jadi tiap sisi adalah **parallelogram** dan jari bergeser tanpa berputar. [CAD]
-- Bukaan sekitar 80·cos θ mm dan ujung jari maju 40·sin θ mm, dengan θ = 0 saat lengan jari tegak lurus sumbu tool. [HIT] Sudut tutup maksimum sebenarnya masih [TBD].
+- Bukaan sekitar 80·cos θ mm dan ujung jari maju 40·sin θ mm, dengan θ = 0 saat lengan jari tegak lurus sumbu tool. [HIT] Sudut tutup maksimum 88°, lihat PHASE 02.
 
 URDF tidak mendukung rantai tertutup. Rencananya satu joint aktif (`gripper_joint`), dan joint lain dibuat **mimic** (gear lawan −1, jari −1 agar tetap sejajar).
 
@@ -244,12 +244,12 @@ Pose nol adalah **singularitas** (siku lurus, J4 sejajar J6). Planning memerluka
 | Massa part cetak | Volume [CAD], massa [EST] | Timbang, atau baca massa dari slicer dengan infill sebenarnya |
 | Massa NEMA 23 112 mm | [TBD], datasheet tidak ditemukan | Timbang atau minta datasheet penjual |
 | Massa motor lain | [EST]. NEMA 14 180 g memakai [motor setara](https://www.pololu.com/product/1209) | Sama |
-| Center of mass dan inersia | Belum dihitung | PHASE 02, dari STL dan massa motor. Beberapa STL tidak tertutup rapat dan harus diperbaiki dulu |
+| Center of mass dan inersia | Dihitung di PHASE 02 [EST] | Ikut membaik bila massa sudah ditimbang |
 | Kecepatan maksimum joint | [TBD] | Kurva torsi–kecepatan motor, atau uji pada unit |
 | Batas sudut karena kabel dan belt | Belt [EST], kabel [TBD] | Ukur pada unit |
 | Friction, damping, backlash | [TBD] | Uji pada unit. Nilai sementara di PHASE 03 |
 | Dimensi modul J6 | [EST] | Gambar teknik aktuator yang dipilih |
-| Sudut tutup gripper | [TBD] | Ukur, atau sapuan tabrakan di PHASE 02 |
+| Sudut tutup gripper | 88° [HIT], dari sapuan PHASE 02 | Ukur pada unit |
 
 ## 9. Risiko dan acceptance criteria
 
@@ -272,7 +272,7 @@ Pose nol adalah **singularitas** (siku lurus, J4 sejajar J6). Planning memerluka
 | Setiap part cetak lengan dipetakan ke satu link | ✅ Bagian 3 |
 | Opsi J6 dibandingkan dengan perhitungan beban dan celah | ✅ Opsi A, B, C. Opsi D dan E hanya kualitatif |
 | Parameter tanpa sumber ditandai | ✅ Bagian 8 |
-| **Desain J6 dan pose nol disetujui** | ⏳ Menunggu keputusan |
+| **Desain J6 dan pose nol disetujui** | ✅ |
 
 Cara menguji, dari root repo ini:
 
@@ -284,8 +284,8 @@ python3 docs/phase01_verify.py /tmp/BCN3D-Moveo
 
 Baris terakhir yang diharapkan: `SEMUA CEK LULUS`. Bila muncul `AssertionError`, pesannya menyebut besaran yang tidak cocok. Bila muncul `FileNotFoundError`, path repo Moveo salah.
 
-### Keputusan yang diperlukan
+### Keputusan
 
-1. Desain J6: opsi A, B, atau C?
-2. Pose nol tegak lurus ke atas?
-3. J4 di simulasi: torsi asli 0,216 N·m atau versi gearbox 2,0 N·m sebagai default?
+1. J6: opsi A, smart servo koaksial.
+2. Pose nol: tegak lurus ke atas.
+3. J4 di simulasi: default 2,0 N·m (dengan gearbox), nilai asli tetap bisa dipilih.

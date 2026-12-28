@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:property name="pkg" value="package://moveo_description"/>
+  <xacro:property name="J" value="${xacro.load_yaml('$(find moveo_description)/config/joints.yaml')}"/>
+  <xacro:property name="I" value="${xacro.load_yaml('$(find moveo_description)/config/inertials.yaml')}"/>
+
+  <material name="printed_dark"><color rgba="0.25 0.27 0.30 1"/></material>
+  <material name="printed_light"><color rgba="0.70 0.72 0.75 1"/></material>
+  <material name="printed_blue"><color rgba="0.15 0.55 0.80 1"/></material>
+  <material name="hardware"><color rgba="0.55 0.47 0.36 1"/></material>
+
+  <!-- Link dengan mesh hasil scripts/build_meshes.py. Mesh sudah dalam meter dan sudah di frame link. -->
+  <xacro:macro name="mesh_link" params="name material:=printed_dark printed:=true hardware:=false">
+    <xacro:property name="m" value="${I[name]}"/>
+    <link name="${name}">
+      <inertial>
+        <origin xyz="${m['xyz'][0]} ${m['xyz'][1]} ${m['xyz'][2]}"/>
+        <mass value="${m['mass']}"/>
+        <inertia ixx="${m['ixx']}" ixy="${m['ixy']}" ixz="${m['ixz']}"
+                 iyy="${m['iyy']}" iyz="${m['iyz']}" izz="${m['izz']}"/>
+      </inertial>
+      <xacro:if value="${printed}">
+        <visual>
+          <geometry><mesh filename="${pkg}/meshes/visual/${name}.stl"/></geometry>
+          <material name="${material}"/>
+        </visual>
+      </xacro:if>
+      <xacro:if value="${hardware}">
+        <visual>
+          <geometry><mesh filename="${pkg}/meshes/visual/${name}_hardware.stl"/></geometry>
+          <material name="hardware"/>
+        </visual>
+      </xacro:if>
+      <collision>
+        <geometry><mesh filename="${pkg}/meshes/collision/${name}.stl"/></geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+</robot>

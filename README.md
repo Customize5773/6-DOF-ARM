@@ -6,5 +6,6 @@ Desain mekanik asli: [BCN3D Moveo](https://github.com/BCN3D/BCN3D-Moveo) (MIT, �
 
 | Phase | Status |
 |---|---|
-| 01 Analisis mekanik dan desain 6-DOF | [Selesai dianalisis, menunggu persetujuan](docs/phase01_analisis_mekanik.md) |
-| 02–08 | Belum dimulai |
+| 01 Analisis mekanik dan desain 6-DOF | [Selesai](docs/phase01_analisis_mekanik.md) |
+| 02 URDF/Xacro | [Selesai, lulus uji di container Jazzy](docs/phase02_urdf.md) |
+| 03–08 | Belum dimulai |
