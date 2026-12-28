@@ -1,0 +1,10 @@
+# 6-DOF-ARM
+
+Simulator BCN3D Moveo yang dikembangkan menjadi 6-DOF + gripper, dengan ROS 2 Jazzy, Gazebo Harmonic, ros2_control, dan MoveIt 2.
+
+Desain mekanik asli: [BCN3D Moveo](https://github.com/BCN3D/BCN3D-Moveo) (MIT, © 2016 BCN3D Technologies). Versi asli 5-DOF. Joint keenam adalah modifikasi proyek ini.
+
+| Phase | Status |
+|---|---|
+| 01 Analisis mekanik dan desain 6-DOF | [Selesai dianalisis, menunggu persetujuan](docs/phase01_analisis_mekanik.md) |
+| 02–08 | Belum dimulai |
