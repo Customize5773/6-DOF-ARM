@@ -15,7 +15,7 @@ Label: [HIT] dihitung, [UJI] diukur di simulasi, [EST] asumsi yang harus diukur 
 | `config/bridge.yaml` | Jembatan topic Gazebo dan ROS 2 |
 | `config/gui.config` | Tampilan GUI dengan kamera dekat robot |
 | `launch/sim.launch.py` | Gazebo, spawn robot, robot_state_publisher, bridge |
-| `test/test_physics.py` | Sepuluh uji fisika tanpa GUI |
+| `test/test_physics.py` | Sebelas uji fisika tanpa GUI |
 
 Meja diletakkan di sisi kiri robot (+Y) dengan permukaan z = 0,04 m. Papan dasar robot sudah menempati x sampai 0,37 m. Untuk jepitan tegak dari atas pada tinggi itu, jangkauannya hanya cincin radius 0,348–0,428 m [HIT], sehingga kedua benda diletakkan pada radius 0,388 m.
 
@@ -36,10 +36,12 @@ Torsi gravitasi terbesar dibanding torsi motor [HIT]:
 |---|---|---|---|
 | J2 | 7,41 N·m | 30,2 N·m | 4,1× |
 | J3 | 2,15 N·m | 8,7 N·m | 4,0× |
-| J4 | 0,19 N·m | 2,0 N·m (0,216 tanpa gearbox) | 10,7× (1,2×) |
+| J4 | 0,20 N·m | 2,0 N·m (0,216 tanpa gearbox) | 10× (1,09×) |
 | J5 | 0,19 N·m | 0,618 N·m | 3,3× |
 
-Angka ini statis dan tanpa beban di gripper.
+Angka ini statis, dicari dengan optimasi atas semua joint, dan tanpa beban di gripper.
+
+**J4 dengan motor asli (0,216 N·m) tidak cukup.** Pada pose terburuk, gravitasi ditambah gesekan 0,05 N·m [EST] melebihi torsi motor. Di simulasi, J4 mogok di 1,20 rad saat diminta ke 1,78 rad [UJI], sedangkan versi 2,0 N·m mencapai semua target. Ini mendukung pilihan J4 dengan gearbox.
 
 ## Penahan joint sementara
 
@@ -51,7 +53,7 @@ DART tidak mendukung joint mimic. Saat robot di-spawn, log menampilkan `[Err] ..
 
 Self-collision aktif untuk seluruh robot. Yang dikecualikan hanya pasangan gripper yang memang bersinggungan di CAD: gear kiri–gear kanan, serta pivot dengan jari dan gear di sisi yang sama.
 
-Dari 3000 pose acak di seluruh rentang joint, 0,7% bertabrakan, semuanya antara papan dasar dan bagian pergelangan atau gripper [HIT]. Ini melengkapi PHASE 01, yang baru menguji joint satu per satu.
+Dari 3000 pose acak di seluruh rentang joint, 0,7% bertabrakan, semuanya antara papan dasar dan bagian pergelangan atau gripper [HIT]. Perhitungan ini memakai gripper terbuka, tanpa meja dan lantai. Ini melengkapi PHASE 01, yang baru menguji joint satu per satu.
 
 ## Masalah yang ditemukan
 
@@ -116,7 +118,8 @@ docker/moveo.sh test
 | Kriteria | Hasil [UJI] | Status |
 |---|---|---|
 | Diam di pose tegak, siaga, dan mendatar | Galat dan getaran di bawah 10⁻¹² rad | ✅ |
-| Torsi motor cukup menahan gravitasi | Cadangan minimal 3,3× (J4 tanpa gearbox 1,2×) | ✅ |
+| Torsi motor cukup menahan gravitasi | Cadangan minimal 3,3× untuk konfigurasi default. J4 tanpa gearbox tidak memenuhi | ✅ |
+| Massa dan inersia yang dimuat Gazebo | Total 12,295 kg sama dengan URDF, `gripper_base` menyatu ke `link_6`, semua inersia valid | ✅ |
 | Kontrol negatif: tanpa penahan, gravitasi miring 45° | Lengan jatuh, berhenti, tetap dalam batas joint | ✅ |
 | Keenam joint gripper bergerak bersama | Galat di bawah 0,005 rad pada empat gerakan buka-tutup | ✅ |
 | Menabrak papan dasar (self-collision) | Tertahan 0,50 rad dari target, diam, lalu kembali normal | ✅ |

@@ -136,6 +136,25 @@ def test_holding_torque_covers_gravity(robot):
         assert 0 < torque < effort / 2
 
 
+def test_gazebo_loads_correct_masses(robot, tmp_path):
+    """SDF hasil konversi: massa total tetap, gripper_base menyatu ke link_6, semua inersia valid."""
+    (tmp_path / "m.urdf").write_text(ET.tostring(robot, encoding="unicode"))
+    out = subprocess.run(["gz", "sdf", "-p", str(tmp_path / "m.urdf")], check=True, capture_output=True, text=True)
+    urdf = {l.get("name"): float(l.find("inertial/mass").get("value"))
+            for l in robot.findall("link") if l.find("inertial") is not None}
+    sdf = {l.get("name"): l.find("inertial") for l in ET.fromstring(out.stdout).iter("link")}
+    mass = {n: float(i.find("mass").text) for n, i in sdf.items()}
+    print(f"massa total {sum(mass.values()):.4f} kg, link_6 {mass['link_6']:.4f} kg")
+    assert set(mass) == set(urdf) - {"gripper_base"}
+    assert sum(mass.values()) == pytest.approx(sum(urdf.values()), abs=1e-6)
+    assert mass["link_6"] == pytest.approx(urdf["link_6"] + urdf["gripper_base"], abs=1e-6)
+    for name, inertial in sdf.items():
+        ixx, ixy, ixz, iyy, iyz, izz = (float(inertial.find(f"inertia/{k}").text)
+                                        for k in ("ixx", "ixy", "ixz", "iyy", "iyz", "izz"))
+        a, b, c = np.linalg.eigvalsh([[ixx, ixy, ixz], [ixy, iyy, iyz], [ixz, iyz, izz]])
+        assert a > 0 and a + b >= c * 0.999, name
+
+
 def test_limp_arm_falls_and_stays_in_limits(sims, robot):
     """Kontrol negatif: tanpa penahan lengan harus jatuh, berhenti, dan tidak melewati batas joint."""
     limp = sims[1]
