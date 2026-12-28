@@ -64,7 +64,7 @@ Tiap link dipotong per daerah, lalu tiap potongan dibuat convex hull. Celah garp
 
 ## Memasang ROS 2 Jazzy
 
-Komputer ini berisi 402 paket Humble untuk Ubuntu 22.04 yang tidak bisa berjalan di 24.04. Langkah 1 menghapusnya, jadi periksa dulu daftar paket yang ditampilkan `apt` sebelum menjawab `Y`.
+Komputer ini berisi 402 paket Humble untuk Ubuntu 22.04 yang tidak bisa berjalan di 24.04. Langkah 1 menghapusnya. Simulasi `apt` pada 29 Desember 2026 menunjukkan hanya 402 paket `ros-humble-*` itu yang terhapus, tetapi tetap periksa daftarnya sebelum menjawab `Y`.
 
 ```bash
 # 1. Hapus Humble yang rusak
