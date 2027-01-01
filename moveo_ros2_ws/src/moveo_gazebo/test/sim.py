@@ -35,10 +35,10 @@ def duration(start, end):
 
 
 class Sim:
-    def __init__(self, domain, log, *args):
+    def __init__(self, domain, log, *args, launch=("moveo_gazebo", "sim.launch.py")):
         self.env = {**os.environ, "ROS_DOMAIN_ID": str(domain), "GZ_PARTITION": f"moveo_test_{domain}"}
         self.log = open(log, "w")
-        self.proc = subprocess.Popen(["ros2", "launch", "moveo_gazebo", "sim.launch.py", "gui:=false", *args],
+        self.proc = subprocess.Popen(["ros2", "launch", *launch, "gui:=false", *args],
                                      env=self.env, stdout=self.log, stderr=subprocess.STDOUT, start_new_session=True)
         self.context = rclpy.Context()
         rclpy.init(context=self.context, domain_id=domain)

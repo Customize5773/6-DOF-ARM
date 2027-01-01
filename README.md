@@ -9,8 +9,9 @@ Desain mekanik asli: [BCN3D Moveo](https://github.com/BCN3D/BCN3D-Moveo) (MIT, �
 | 01 Analisis mekanik dan desain 6-DOF | [Selesai](docs/phase01_analisis_mekanik.md) |
 | 02 URDF/Xacro | [Selesai, lulus uji di container Jazzy](docs/phase02_urdf.md) |
 | 03 World dan fisika Gazebo | [Selesai](docs/phase03_gazebo.md) |
-| 04 ros2_control | [Lulus uji otomatis](docs/phase04_ros2_control.md) |
-| 05–08 | Belum dimulai |
+| 04 ros2_control | [Selesai](docs/phase04_ros2_control.md) |
+| 05 Kinematika dan MoveIt 2 | [Lulus uji otomatis](docs/phase05_moveit.md) |
+| 06–08 | Belum dimulai |
 
 Perhitungan dan grafik: [analisis MATLAB](docs/analisis_matlab.md).
 

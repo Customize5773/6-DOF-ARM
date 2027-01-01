@@ -367,6 +367,7 @@ end
 %% ================================================================== grafik
 function f = gambar(l, t)
 f = figure('Visible', 'off', 'Color', 'w', 'Position', [50 50 l t], 'PaperUnits', 'inches', 'PaperPosition', [0 0 l/100 t/100]);
+try, theme(f, 'light'); catch, end       % MATLAB R2025a ke atas ikut tema gelap desktop; versi lama tidak punya theme
 end
 
 function simpan(f, folder, nama)

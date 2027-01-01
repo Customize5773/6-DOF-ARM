@@ -21,7 +21,7 @@ Tidak perlu toolbox. Tanpa MATLAB, jalankan lewat GNU Octave dari folder repo:
 docker/moveo.sh analisis
 ```
 
-Skrip ini **diuji di Octave**, karena MATLAB tidak terpasang di komputer pengembangan. Di MATLAB sendiri belum dicoba.
+Skrip ini berjalan di Octave dan di MATLAB (Windows), dengan temuan yang sama. Batas percepatan bisa bergeser sekitar 0,3 rad/s² antar-program karena memakai sampel acak.
 
 Label: [HIT] dihitung, [UJI] diukur di Gazebo, [EST] asumsi. Semua massa, gesekan, dan redaman masih [EST], jadi hasil di bawah ikut berubah bila robot fisik sudah ditimbang dan diukur.
 
