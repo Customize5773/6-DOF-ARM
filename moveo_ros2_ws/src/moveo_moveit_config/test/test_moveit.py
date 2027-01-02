@@ -1,13 +1,14 @@
 """Uji MoveIt 2 dengan Gazebo: FK, IK, tabrakan, target yang tidak valid, dan gerak ke pose end-effector."""
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
 import pytest
 from ament_index_python.packages import get_package_share_directory
 from geometry_msgs.msg import PoseStamped
-from moveit_msgs.msg import Constraints, JointConstraint, MoveItErrorCodes, RobotState
-from moveit_msgs.srv import GetPositionFK, GetPositionIK, GetStateValidity
+from moveit_msgs.msg import Constraints, JointConstraint, MoveItErrorCodes, PlanningSceneComponents, RobotState
+from moveit_msgs.srv import GetPlanningScene, GetPositionFK, GetPositionIK, GetStateValidity
 from rclpy.action import ActionClient
 from rclpy.duration import Duration
 
@@ -75,7 +76,20 @@ class MoveIt(Sim):
         super().__init__(domain, log, *args, launch=("moveo_moveit_config", "moveit.launch.py"))
         self.group = ActionClient(self.node, MoveGroup, "/move_action")
         self.services = {t: self.node.create_client(t, n) for t, n in (
-            (GetPositionFK, "/compute_fk"), (GetPositionIK, "/compute_ik"), (GetStateValidity, "/check_state_validity"))}
+            (GetPositionFK, "/compute_fk"), (GetPositionIK, "/compute_ik"), (GetStateValidity, "/check_state_validity"),
+            (GetPlanningScene, "/get_planning_scene"))}
+
+    def scene(self, *names, timeout=40):
+        """Planning scene, setelah semua benda `names` masuk."""
+        components = PlanningSceneComponents(components=PlanningSceneComponents.WORLD_OBJECT_GEOMETRY
+                                             | PlanningSceneComponents.LINK_PADDING_AND_SCALING)
+        end = time.monotonic() + timeout
+        while True:
+            scene = self.call(GetPlanningScene.Request(components=components)).scene
+            if set(names) <= {o.id for o in scene.world.collision_objects}:
+                return scene
+            assert time.monotonic() < end, f"planning scene tidak lengkap, lihat {self.log.name}"
+            time.sleep(0.2)
 
     def call(self, request):
         client = next(c for t, c in self.services.items() if isinstance(request, t.Request))
@@ -134,6 +148,7 @@ def from_rotation(R):
 @pytest.fixture(scope="module")
 def moveit(tmp_path_factory):
     m = MoveIt(66, tmp_path_factory.mktemp("sim") / "moveit.log", "rviz:=false")
+    m.scene("table", "cube", "cylinder", "ground_plane")
     yield m
     m.close()
 

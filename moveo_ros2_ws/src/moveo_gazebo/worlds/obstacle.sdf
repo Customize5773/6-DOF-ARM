@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!-- Tiang penghalang di papan, di antara target depan dan kubus. Berdiri bebas, jadi roboh bila tersenggol. Ukuran dan massa [EST] -->
+<sdf version="1.10">
+  <model name="post">
+    <pose>0.24 0.24 0.256 0 0 0</pose>
+    <link name="link">
+      <inertial>
+        <mass>0.2</mass>
+        <inertia><ixx>2.07e-3</ixx><iyy>2.07e-3</iyy><izz>5.33e-5</izz></inertia>
+      </inertial>
+      <collision name="collision"><geometry><box><size>0.04 0.04 0.35</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>0.04 0.04 0.35</size></box></geometry>
+        <material><ambient>0.9 0.6 0.1 1</ambient><diffuse>0.9 0.6 0.1 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

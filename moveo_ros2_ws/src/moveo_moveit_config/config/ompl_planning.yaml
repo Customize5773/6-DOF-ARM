@@ -7,12 +7,14 @@ request_adapters:
 response_adapters:
   - default_planning_response_adapters/AddTimeOptimalParameterization
   - default_planning_response_adapters/ValidateSolution
+# Bawaan TOTG (0,1 rad dan 0,1 s) bisa memotong tikungan sampai beberapa cm di ujung lengan
+totg: {path_tolerance: 0.01, resample_dt: 0.02}
 planner_configs:
   RRTConnect: {type: geometric::RRTConnect}
 arm:
   default_planner_config: RRTConnect
   planner_configs: [RRTConnect]
-  longest_valid_segment_fraction: 0.005
+  longest_valid_segment_fraction: 0.001  # jarak periksa tabrakan: 0,001 x 23 rad = 0,023 rad, di bawah 14 mm di ujung
 gripper:
   default_planner_config: RRTConnect
   planner_configs: [RRTConnect]

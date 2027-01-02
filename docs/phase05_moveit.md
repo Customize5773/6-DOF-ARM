@@ -116,13 +116,13 @@ Solver tetap menemukan jawaban di semua pose itu (30 dari 30 percobaan). Bahayan
 | Gripper lewat MoveIt | Buka, 30 mm, dan tertutup | ✅ |
 | Target mustahil tidak menggerakkan lengan | Ya | ✅ |
 | Uji PHASE 02–04 | Semua lulus | ✅ |
-| Perintah di atas dan RViz, dijalankan pengguna | | Menunggu |
+| Perintah di atas dan RViz, dijalankan pengguna | Berhasil | ✅ |
 
 Uji MoveIt dijalankan tiga kali secara paralel di kontainer terpisah, semuanya lulus. Toleransi target 1 mm dan 0,57° per sumbu, jadi galat di atas berasal dari toleransi itu, bukan dari controller. Semua angka berlaku untuk simulasi: kelenturan dan kelonggaran robot fisik belum termasuk.
 
 ## Yang perlu diingat
 
-- **MoveIt belum tahu ada meja, kubus, dan silinder.** Ia hanya menghindari badan robot dan papannya sendiri. Benda luar ditambahkan di PHASE 06. Sampai saat itu, lintasannya bisa saja menembus meja atau benda, jadi pilih target yang cukup tinggi di atasnya dan awasi geraknya.
+- **Sejak [PHASE 06](phase06_perencanaan_gerak.md)** MoveIt juga menghindari meja, kubus, dan silinder. Pada phase ini ia baru menghindari badan robot dan papannya sendiri.
 - **IK yang dipanggil langsung (`/compute_ik`) memakai batas URDF**, bukan batas bermargin 0,02 rad. Jawaban di sela itu ditolak perencana, tetapi program yang mengirim hasil IK langsung ke controller harus memeriksanya sendiri.
 - **Log kadang berisi `Command of at least one joint is out of limits`.** Posisi yang diminta masih di dalam batas, jadi kemungkinan yang terpotong adalah kecepatan sesaat akibat siklus controller yang tidak rata (PHASE 04). Ini belum dipastikan. Hasil gerak tidak terpengaruh.
 - **ROS dan Gazebo kini dibatasi di dalam kontainer.** Sebelumnya dua kontainer bisa saling mengendalikan robot, dan node ROS di host berpotensi ikut terlihat. Akibatnya perintah ROS harus dijalankan lewat `docker exec` di kontainer yang sama.
