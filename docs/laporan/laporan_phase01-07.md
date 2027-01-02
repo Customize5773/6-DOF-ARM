@@ -1,11 +1,5 @@
 ---
 title: "Pengembangan Simulator Robot Lengan 6-DOF Berbasis BCN3D Moveo dengan ROS 2, Gazebo, dan MoveIt 2 untuk Tugas Pick-and-Place"
-subtitle: "Laporan Kemajuan: Tahap 1 sampai 7"
-author:
-  - "[Nama Penulis]"
-  - "[NIM]"
-  - "[Program Studi, Perguruan Tinggi]"
-  - "[Dosen Pembimbing]"
 date: "Januari 2027"
 lang: id-ID
 ---
