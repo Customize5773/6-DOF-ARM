@@ -1,7 +1,7 @@
-# Graph Report - 6-DOF-ARM  (2027-01-02)
+# Graph Report - 6-DOF-ARM  (2027-01-03)
 
 ## Corpus Check
-- 36 files · ~26,177 words
+- 36 files · ~26,165 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 57 file(s) not represented in the graph (top: .stl 35, .xacro 6, (none) 5)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d7bd7637`
+- Built from commit: `83a3f695`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

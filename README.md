@@ -12,7 +12,7 @@ Desain mekanik asli: [BCN3D Moveo](https://github.com/BCN3D/BCN3D-Moveo) (MIT, Â
 | 04 ros2_control | [Selesai](docs/phase04_ros2_control.md) |
 | 05 Kinematika dan MoveIt 2 | [Selesai](docs/phase05_moveit.md) |
 | 06 Perencanaan gerak dan penghindaran tabrakan | [Selesai](docs/phase06_perencanaan_gerak.md) |
-| 07 Gripper dan pick-and-place | [Berfungsi, menunggu uji penuh](docs/phase07_pick_and_place.md) |
+| 07 Gripper dan pick-and-place | [Selesai](docs/phase07_pick_and_place.md) |
 | 08 | Belum dimulai |
 
 Perhitungan dan grafik: [analisis MATLAB](docs/analisis_matlab.md).

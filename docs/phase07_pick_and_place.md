@@ -103,10 +103,12 @@ Semua dengan tiang penghalang terpasang.
 | Benda yang dibawa ikut dihitung saat menghindar | Ya | ✅ |
 | Tujuan di luar jangkauan atau sudah ditempati | Ditolak sebelum lengan bergerak | ✅ |
 | Posisi benda yang dilaporkan salah | Gagal menjepit terdeteksi, tidak lanjut memindahkan | ✅ |
-| Uji PHASE 02–06 | Uji penuh terakhir belum bersih (lihat di bawah) | ⚠️ |
-| Perintah di atas dengan jendela Gazebo, dijalankan pengguna | | Menunggu |
+| Uji penuh PHASE 02–07 | 72 tes, 0 gagal, 3 menit 38 detik | ✅ |
+| Perintah di atas dengan jendela Gazebo, dijalankan pengguna | Dari log: 41 gerakan lengan berhasil, tidak ada yang dibatalkan. Posisi akhir meleset 1,4 mm (kubus) dan 1,5 mm (silinder) | ✅ |
 
-**Dua bagian gagal di uji penuh terakhir.** Kecepatan simulasi hanya 0,28× waktu nyata, syaratnya 0,8×. `test_planning` tidak selesai dalam batas 240 detik. Setelah dijalankan sendirian ia lulus 10 dari 10 dalam 200 detik, dan batas waktunya kini 600 detik. Saat uji penuh itu CPU laptop turun ke sekitar 0,9 GHz dari maksimum 4,6 GHz karena batas panas/daya, dan simulasi lain sedang memakai sekitar 4 inti. World sebelum dan sesudah phase ini sama cepatnya (rata-rata 0,51× dan 0,48×), jadi penyebabnya bukan perubahan di phase ini. Uji penuh perlu diulang dengan `docker/moveo.sh test` setelah simulasi lain ditutup.
+**Jalankan uji penuh tanpa simulasi lain yang terbuka.** Pada satu uji sebelumnya, saat simulasi lain terbuka dan CPU turun ke sekitar 0,9 GHz, kecepatan simulasi hanya 0,28× waktu nyata (syaratnya 0,8×) dan `test_planning` melewati batas 240 detik. Batas itu kini 600 detik. Setelah simulasi lain ditutup, kedua bagian lulus.
+
+**Pesan `Command of at least one joint is out of limits` untuk `gripper_joint` adalah normal.** Node langsung meminta sudut akhir, lalu ros2_control membatasi lajunya sesuai batas kecepatan joint. Pesan ini muncul sekitar tiga kali per pemindahan.
 
 Pada putaran uji sebelumnya dengan versi yang hampir sama, geseran setelah digoyang pernah 2,3 mm dan galat silinder 3,0 mm. Anggap ketelitian letak sekitar 3 mm.
 
