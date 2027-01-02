@@ -1,0 +1,320 @@
+{
+  "docker/moveo.sh": {
+    "mtime": 1798841443.1958613,
+    "seen": 1798841795.234459,
+    "ast_hash": "c576dcfa3d5dd97183807a3ec4db38d1",
+    "semantic_hash": ""
+  },
+  "docs/phase01_verify.py": {
+    "mtime": 1798489287.8166156,
+    "seen": 1798841795.2344708,
+    "ast_hash": "41d0eadfb498319f81fc513430453c43",
+    "semantic_hash": ""
+  },
+  "matlab/analisis_moveo.m": {
+    "mtime": 1798841085.4369464,
+    "seen": 1798841795.234477,
+    "ast_hash": "c0280d6b7bf7ac70604cb6d21cfc3d37",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_control/config/controllers.yaml": {
+    "mtime": 1798494218.1312773,
+    "seen": 1798841795.234483,
+    "ast_hash": "bd2c338c3fb6b6095107ae39f4748b10",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_control/launch/controllers.launch.py": {
+    "mtime": 1798493371.8753166,
+    "seen": 1798841795.234486,
+    "ast_hash": "1319e59148a06b3e9eba3721ee2fee45",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_description/config/inertials.yaml": {
+    "mtime": 1798490166.728832,
+    "seen": 1798841795.2344878,
+    "ast_hash": "2ca70842163fe0cf09af73efd796185e",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_description/config/joints.yaml": {
+    "mtime": 1798493910.8214896,
+    "seen": 1798841795.2344906,
+    "ast_hash": "a286d380ef2c22cb4e34919f1cf609ab",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_description/launch/display.launch.py": {
+    "mtime": 1798489993.7558296,
+    "seen": 1798841795.2344928,
+    "ast_hash": "de975c15f1c8488140c6c67c388491b1",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_description/scripts/build_meshes.py": {
+    "mtime": 1798490157.4767478,
+    "seen": 1798841795.2344944,
+    "ast_hash": "fca992e25026be8ad725e0f60bebacf8",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_description/test/test_description.py": {
+    "mtime": 1798490057.474558,
+    "seen": 1798841795.2344966,
+    "ast_hash": "939b458bcee970f980394f1746b0c47c",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_gazebo/launch/sim.launch.py": {
+    "mtime": 1798493494.9976459,
+    "seen": 1798841795.2344985,
+    "ast_hash": "dde6dca9f136c19422cbd844bfa5a0ca",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_gazebo/test/record_motion.py": {
+    "mtime": 1798493553.9628468,
+    "seen": 1798841795.2345011,
+    "ast_hash": "00756cdd034b6cc2b48d3ebe5bda98d5",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_gazebo/test/sim.py": {
+    "mtime": 1798841085.4519465,
+    "seen": 1798841795.2345035,
+    "ast_hash": "6ab93b8433e5e9c3671de1da8f6d6a3f",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_gazebo/test/test_control.py": {
+    "mtime": 1798494218.1312773,
+    "seen": 1798841795.2345052,
+    "ast_hash": "747290be82e38316936682ac7870ee64",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_gazebo/test/test_physics.py": {
+    "mtime": 1798493494.9976459,
+    "seen": 1798841795.2345073,
+    "ast_hash": "a12f5b20657fb3e4fea622712dfb9c7d",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_moveit_config/config/controllers.yaml": {
+    "mtime": 1798841029.3094153,
+    "seen": 1798841795.2345092,
+    "ast_hash": "a5d79a2265ecffca339d1d7ede3ab227",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_moveit_config/config/kinematics.yaml": {
+    "mtime": 1798841268.9468572,
+    "seen": 1798841795.2345114,
+    "ast_hash": "46500c75f132742156d436135b87944a",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_moveit_config/config/ompl_planning.yaml": {
+    "mtime": 1798855398.4023595,
+    "seen": 1798856101.8833058,
+    "ast_hash": "c21643bfe5947a7d13f72d1349d4830c",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_moveit_config/launch/moveit.launch.py": {
+    "mtime": 1798855398.4023595,
+    "seen": 1798856101.8833075,
+    "ast_hash": "2a7bf8caab1d6fea4458ba0dbf3669bc",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_moveit_config/scripts/move_to_pose.py": {
+    "mtime": 1798855812.317273,
+    "seen": 1798856101.883312,
+    "ast_hash": "036d4fd7c57a74572fb4adba14a3ef6d",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_moveit_config/test/test_moveit.py": {
+    "mtime": 1798854876.021163,
+    "seen": 1798856101.8833137,
+    "ast_hash": "6926439c07fafe38852b68e435b02bb0",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1798488419.0292046,
+    "seen": 1798841795.234521,
+    "ast_hash": "f36539ecc9af68f33ebd72770ce4a19e",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1798855950.391203,
+    "seen": 1798856101.8833182,
+    "ast_hash": "76b74633e2a80afa6e779f447980e92c",
+    "semantic_hash": ""
+  },
+  "Running.md": {
+    "mtime": 1798495270.846305,
+    "seen": 1798841795.2345252,
+    "ast_hash": "1633cfb53879ee609331d999606def64",
+    "semantic_hash": ""
+  },
+  "docs/analisis_matlab.md": {
+    "mtime": 1798841085.4369464,
+    "seen": 1798841795.2345273,
+    "ast_hash": "bfb8d01dbd41701bdc69dd055d138c39",
+    "semantic_hash": ""
+  },
+  "docs/phase01_analisis_mekanik.md": {
+    "mtime": 1798490657.521823,
+    "seen": 1798841795.234529,
+    "ast_hash": "1d10fc31bfb80bd9af4629e3ec1d770a",
+    "semantic_hash": ""
+  },
+  "docs/phase02_urdf.md": {
+    "mtime": 1798492128.9331806,
+    "seen": 1798841795.2345312,
+    "ast_hash": "8eb7f34a833fc9774c87bc99f626fa73",
+    "semantic_hash": ""
+  },
+  "docs/phase03_gazebo.md": {
+    "mtime": 1798493910.8224895,
+    "seen": 1798841795.234533,
+    "ast_hash": "0685e1df0c62001950dececce8f29d0c",
+    "semantic_hash": ""
+  },
+  "docs/phase04_ros2_control.md": {
+    "mtime": 1798495322.4155223,
+    "seen": 1798841795.234535,
+    "ast_hash": "5207a81f317a850e092f2105886c636e",
+    "semantic_hash": ""
+  },
+  "docs/phase05_moveit.md": {
+    "mtime": 1798855950.391203,
+    "seen": 1798856101.883328,
+    "ast_hash": "a75f6e8c748dd410d73182b0f9ae8395",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_control/CMakeLists.txt": {
+    "mtime": 1798493371.8723166,
+    "seen": 1798841795.2345388,
+    "ast_hash": "6353af838764a53be301a968d1bda7ee",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_description/CMakeLists.txt": {
+    "mtime": 1798489993.7498295,
+    "seen": 1798841795.2345407,
+    "ast_hash": "49a2e81e9a82d6d0eb6b8d122bb42cb9",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_gazebo/CMakeLists.txt": {
+    "mtime": 1798493495.0056458,
+    "seen": 1798841795.2345428,
+    "ast_hash": "82e36e77571b08773bbe96d6e1e1f0e9",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_moveit_config/CMakeLists.txt": {
+    "mtime": 1798854876.019163,
+    "seen": 1798856101.8833354,
+    "ast_hash": "a70f9e66c94603b96e3936be9b96f51a",
+    "semantic_hash": ""
+  },
+  "docs/img/matlab/01_pose.png": {
+    "mtime": 1798841713.834219,
+    "seen": 1798841795.2345467,
+    "ast_hash": "25e470c414ac29bd0d1bdb0a07e17bf5",
+    "semantic_hash": ""
+  },
+  "docs/img/matlab/02_ruang_kerja.png": {
+    "mtime": 1798841713.834219,
+    "seen": 1798841795.2345486,
+    "ast_hash": "b660950d02585c58c545eb2f789da73a",
+    "semantic_hash": ""
+  },
+  "docs/img/matlab/03_torsi_gravitasi.png": {
+    "mtime": 1798841713.834219,
+    "seen": 1798841795.2345502,
+    "ast_hash": "cf96d0f5ea1900edf696abf71f3d4e6c",
+    "semantic_hash": ""
+  },
+  "docs/img/matlab/04_payload.png": {
+    "mtime": 1798841713.834219,
+    "seen": 1798841795.2345521,
+    "ast_hash": "57e49a187427a1c1d234126d93cd2d01",
+    "semantic_hash": ""
+  },
+  "docs/img/matlab/05_peta_torsi.png": {
+    "mtime": 1798841713.835219,
+    "seen": 1798841795.2345538,
+    "ast_hash": "9d42b6d3b2ee9104e9e9118dc113f6a0",
+    "semantic_hash": ""
+  },
+  "docs/img/matlab/06_singularitas.png": {
+    "mtime": 1798841713.835219,
+    "seen": 1798841795.2345557,
+    "ast_hash": "68abb4ad77e5f897dc244bbb81e0e30f",
+    "semantic_hash": ""
+  },
+  "docs/img/matlab/07_j4_mogok.png": {
+    "mtime": 1798841713.835219,
+    "seen": 1798841795.2345574,
+    "ast_hash": "2502740591374f5cc87de26ee9a43b78",
+    "semantic_hash": ""
+  },
+  "docs/img/matlab/08_percepatan.png": {
+    "mtime": 1798841713.835219,
+    "seen": 1798841795.2345593,
+    "ast_hash": "a60d51377f3c9ca0f6c4b936e86e5598",
+    "semantic_hash": ""
+  },
+  "docs/img/matlab/09_torsi_gerak.png": {
+    "mtime": 1798841713.8362188,
+    "seen": 1798841795.234561,
+    "ast_hash": "a15b47268b62f36c4914f1ae98cef39f",
+    "semantic_hash": ""
+  },
+  "docs/img/matlab/10_gripper.png": {
+    "mtime": 1798841713.8362188,
+    "seen": 1798841795.2345645,
+    "ast_hash": "781cc756411c2d7087086a3cf21640ca",
+    "semantic_hash": ""
+  },
+  "docs/img/matlab/11_model_vs_gazebo.png": {
+    "mtime": 1798841713.8362188,
+    "seen": 1798841795.234567,
+    "ast_hash": "69d97d55bec1d01894c88f4f170c3d36",
+    "semantic_hash": ""
+  },
+  "docs/img/phase01_pose_nol.png": {
+    "mtime": 1798488979.0827305,
+    "seen": 1798841795.234569,
+    "ast_hash": "3920d487e03d1511e5aa6c0f8dc21dc9",
+    "semantic_hash": ""
+  },
+  "docs/img/phase02_rviz.png": {
+    "mtime": 1798490202.0349212,
+    "seen": 1798841795.234571,
+    "ast_hash": "1a88a783b84b9b732fe3e767e37edad7",
+    "semantic_hash": ""
+  },
+  "docs/img/phase03_gazebo.png": {
+    "mtime": 1798492148.0444279,
+    "seen": 1798841795.234573,
+    "ast_hash": "3a377c0030ceb38a49d3eb61057585da",
+    "semantic_hash": ""
+  },
+  "docs/img/phase05_moveit.png": {
+    "mtime": 1798841486.2393782,
+    "seen": 1798841795.2345746,
+    "ast_hash": "25342d00fb59abb899a18982807bd93b",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_moveit_config/scripts/load_scene.py": {
+    "mtime": 1798855398.4023595,
+    "seen": 1798856101.8833098,
+    "ast_hash": "0bfd57f46792317b3774664cc945f9c7",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_moveit_config/test/test_planning.py": {
+    "mtime": 1798855812.317273,
+    "seen": 1798856101.883315,
+    "ast_hash": "3644cc5a3d6fe211e6ec9a5b95ee05c9",
+    "semantic_hash": ""
+  },
+  "docs/phase06_perencanaan_gerak.md": {
+    "mtime": 1798855950.3702037,
+    "seen": 1798856101.8833296,
+    "ast_hash": "ebc4d87b47c27856f9c05efe72961e6b",
+    "semantic_hash": ""
+  },
+  "docs/img/phase06_planning_scene.png": {
+    "mtime": 1798855997.8958406,
+    "seen": 1798856101.8833566,
+    "ast_hash": "b7d40eee6f8f24a3a10e2cb839d38fcb",
+    "semantic_hash": ""
+  }
+}
