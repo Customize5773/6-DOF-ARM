@@ -132,21 +132,21 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798909688.5006182,
-    "seen": 1798909694.0062153,
-    "ast_hash": "c29faab18538bc4d32d7027574167a77",
+    "mtime": 1798910810.810766,
+    "seen": 1798911018.620187,
+    "ast_hash": "e333ea21275f096166917a675eae0e0e",
     "semantic_hash": ""
   },
   "Running.md": {
-    "mtime": 1798495270.846305,
-    "seen": 1798841795.2345252,
-    "ast_hash": "1633cfb53879ee609331d999606def64",
+    "mtime": 1798910778.6090746,
+    "seen": 1798911018.620189,
+    "ast_hash": "a4278111cb62a643bdb88f1aacb7ea88",
     "semantic_hash": ""
   },
   "docs/analisis_matlab.md": {
-    "mtime": 1798841085.4369464,
-    "seen": 1798841795.2345273,
-    "ast_hash": "bfb8d01dbd41701bdc69dd055d138c39",
+    "mtime": 1798910810.810766,
+    "seen": 1798911018.6201901,
+    "ast_hash": "64a15386bbc26305a67d90cb15386060",
     "semantic_hash": ""
   },
   "docs/phase01_analisis_mekanik.md": {
@@ -330,15 +330,129 @@
     "semantic_hash": ""
   },
   "docs/phase07_pick_and_place.md": {
-    "mtime": 1798909688.5016181,
-    "seen": 1798909694.0063007,
-    "ast_hash": "7ce658d926d1a6bbb0c4c0c1679cc340",
+    "mtime": 1798909703.2796152,
+    "seen": 1798911018.6202023,
+    "ast_hash": "a112cfd601c401b5586c71904ad65094",
     "semantic_hash": ""
   },
   "docs/img/phase07_pick_place.png": {
     "mtime": 1798862593.5688024,
     "seen": 1798863324.602185,
     "ast_hash": "59d2a8dabaad3228cb7edc29f782bcf1",
+    "semantic_hash": ""
+  },
+  "matlab/animasi_moveo.m": {
+    "mtime": 1798910778.6080747,
+    "seen": 1798911018.620142,
+    "ast_hash": "b2d285690e319cc427a7750ad752c7cb",
+    "semantic_hash": ""
+  },
+  "docs/laporan/laporan_phase01-07.md": {
+    "mtime": 1798911013.3272793,
+    "seen": 1798911018.620192,
+    "ast_hash": "385ffe657f0a5fc4a765bf0d0c70603b",
+    "semantic_hash": ""
+  },
+  "docs/img/gazebo_membawa_kubus.png": {
+    "mtime": 1798910402.288172,
+    "seen": 1798911018.6202092,
+    "ast_hash": "d3625a74a33bf59239b09dea37c2562a",
+    "semantic_hash": ""
+  },
+  "docs/img/matlab/animasi_moveo.gif": {
+    "mtime": 1798910996.0256526,
+    "seen": 1798911018.620225,
+    "ast_hash": "49dbdef93e1c43dcc10241fe88b8318e",
+    "semantic_hash": ""
+  },
+  "docs/img/pick_place.gif": {
+    "mtime": 1798910402.1321702,
+    "seen": 1798911018.6202347,
+    "ast_hash": "d47f0767ec9d003e69332b14b7c3eb1e",
+    "semantic_hash": ""
+  },
+  "docs/laporan/img/02_ruang_kerja.png": {
+    "mtime": 1798910004.9915555,
+    "seen": 1798911018.6202366,
+    "ast_hash": "b12037f7645e7e8c3a054b93316c35e1",
+    "semantic_hash": ""
+  },
+  "docs/laporan/img/03_torsi_gravitasi.png": {
+    "mtime": 1798910004.9915555,
+    "seen": 1798911018.6202378,
+    "ast_hash": "2057355680e701e9ca94b444781d3fc4",
+    "semantic_hash": ""
+  },
+  "docs/laporan/img/04_payload.png": {
+    "mtime": 1798910004.9915555,
+    "seen": 1798911018.6202393,
+    "ast_hash": "48cb58a61677a12131a77535c4469f91",
+    "semantic_hash": ""
+  },
+  "docs/laporan/img/06_singularitas.png": {
+    "mtime": 1798910004.9915555,
+    "seen": 1798911018.6202407,
+    "ast_hash": "0660cb986820a46f451c29ae3c0f0750",
+    "semantic_hash": ""
+  },
+  "docs/laporan/img/07_j4_mogok.png": {
+    "mtime": 1798910004.9915555,
+    "seen": 1798911018.6202416,
+    "ast_hash": "eda9c460be0c135e3d9ee008ae1a8bec",
+    "semantic_hash": ""
+  },
+  "docs/laporan/img/08_percepatan.png": {
+    "mtime": 1798910004.9915555,
+    "seen": 1798911018.6202426,
+    "ast_hash": "689cf80cd658f0f273f0e379dec8f9fa",
+    "semantic_hash": ""
+  },
+  "docs/laporan/img/10_gripper.png": {
+    "mtime": 1798910004.9915555,
+    "seen": 1798911018.6202438,
+    "ast_hash": "8e3027d58e287a8559121b177a814058",
+    "semantic_hash": ""
+  },
+  "docs/laporan/img/11_model_vs_gazebo.png": {
+    "mtime": 1798910004.9915555,
+    "seen": 1798911018.6202447,
+    "ast_hash": "433b38e59bc843bf9cef9b8a4cdc4043",
+    "semantic_hash": ""
+  },
+  "docs/laporan/img/animasi_matlab.png": {
+    "mtime": 1798910996.0436523,
+    "seen": 1798911018.6202457,
+    "ast_hash": "687a32049d30cf0d5a39e999879f93d0",
+    "semantic_hash": ""
+  },
+  "docs/laporan/img/arsitektur.png": {
+    "mtime": 1798910146.5738018,
+    "seen": 1798911018.6202471,
+    "ast_hash": "e71507e8ce902e516196621a4618a8c7",
+    "semantic_hash": ""
+  },
+  "docs/laporan/img/phase05_moveit.png": {
+    "mtime": 1798910778.689068,
+    "seen": 1798911018.620248,
+    "ast_hash": "972e8e166d439d15b6124aea6c93b85a",
+    "semantic_hash": ""
+  },
+  "docs/laporan/img/phase06_planning_scene.png": {
+    "mtime": 1798910778.7240653,
+    "seen": 1798911018.6202493,
+    "ast_hash": "0e6d73d48e18157b57cfc719d6e752ff",
+    "semantic_hash": ""
+  },
+  "docs/laporan/img/phase07_pick_place.png": {
+    "mtime": 1798910778.7600625,
+    "seen": 1798911018.6202505,
+    "ast_hash": "ef897d9dfc2782e1ab70c170e0667d94",
+    "semantic_hash": ""
+  },
+  "docs/video/pick_place.mp4": {
+    "mtime": 1798910400.6051533,
+    "seen": 1798911018.6202514,
+    "ast_hash": "7c8d7fb42bad7caa697a07093d206c86",
     "semantic_hash": ""
   }
 }

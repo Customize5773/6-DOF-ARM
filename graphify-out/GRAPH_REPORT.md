@@ -1,37 +1,36 @@
 # Graph Report - 6-DOF-ARM  (2027-01-03)
 
 ## Corpus Check
-- 36 files · ~26,165 words
+- 38 files · ~33,606 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 57 file(s) not represented in the graph (top: .stl 35, .xacro 6, (none) 5)
 
 ## Summary
-- 694 nodes · 1118 edges · 51 communities (43 shown, 8 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 86 edges (avg confidence: 0.86)
+- 753 nodes · 1190 edges · 56 communities (47 shown, 9 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 97 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `83a3f695`
+- Built from commit: `a453111e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- test_moveit.py
+- test_planning.py
 - left_finger
 - joint_4
 - Sim
-- README.md
 - moveit.launch.py
 - ros__parameters
 - PickPlace
 - sim.py
 - Analisis MATLAB: Kinematika, Torsi, dan Percepatan
-- numpy
+- MoveIt
 - phase01_verify.py
 - test_pick_place.py
 - arm_controller
 - ompl_planning.yaml
-- PHASE 01: Analisis Mekanik dan Desain 6-DOF
+- Cara menjalankan
 - test_description.py
 - numpy
 - joint_2
@@ -48,7 +47,7 @@
 - right_finger
 - arm
 - PHASE 07: gripper dan pick-and-place
-- Running.md
+- laporan_phase01-07.md
 - AGENTS.md
 - moveo.sh
 - joint_1
@@ -62,8 +61,13 @@
 - PHASE 05: kinematika dan MoveIt 2
 - PHASE 06: perencanaan gerak dan penghindaran tabrakan
 - gripper_joint
-- PHASE 04: ros2_control
+- quaternion
+- pick_place.py
 - joints.yaml
+- test_moveit.py
+- build_meshes.py
+- 6-DOF-ARM
+- front
 
 ## God Nodes (most connected - your core abstractions)
 1. `PickPlace` - 24 edges
@@ -78,25 +82,25 @@
 10. `test_avoids_obstacle_in_gazebo()` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Yang perlu diingat` --references--> `effort()`  [INFERRED]
-  docs/phase04_ros2_control.md → moveo_ros2_ws/src/moveo_description/test/test_description.py
-- `9. Risiko dan acceptance criteria` --references--> `moveit()`  [INFERRED]
-  docs/phase01_analisis_mekanik.md → moveo_ros2_ws/src/moveo_moveit_config/test/test_moveit.py
+- `4. Pick-and-place (perlu `moveit`)` --references--> `moveit()`  [INFERRED]
+  Running.md → moveo_ros2_ws/src/moveo_moveit_config/test/test_moveit.py
+- `5. Gerakkan ujung lengan (perlu `moveit`)` --references--> `moveit()`  [INFERRED]
+  Running.md → moveo_ros2_ws/src/moveo_moveit_config/test/test_moveit.py
 - `7. Model dibandingkan dengan Gazebo` --references--> `effort()`  [INFERRED]
   docs/analisis_matlab.md → moveo_ros2_ws/src/moveo_description/test/test_description.py
-- `test_direct_motion_hits_obstacle()` --calls--> `duration()`  [INFERRED]
-  moveo_ros2_ws/src/moveo_moveit_config/test/test_planning.py → moveo_ros2_ws/src/moveo_gazebo/test/sim.py
-- `sims()` --uses--> `Sim`  [INFERRED]
-  moveo_ros2_ws/src/moveo_gazebo/test/test_physics.py → moveo_ros2_ws/src/moveo_gazebo/test/sim.py
+- `4.3 Model dan Fisika Simulasi` --references--> `effort()`  [INFERRED]
+  docs/laporan/laporan_phase01-07.md → moveo_ros2_ws/src/moveo_description/test/test_description.py
+- `Yang perlu diingat` --references--> `effort()`  [INFERRED]
+  docs/phase04_ros2_control.md → moveo_ros2_ws/src/moveo_description/test/test_description.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (51 total, 8 thin omitted)
+## Communities (56 total, 9 thin omitted)
 
-### Community 0 - "test_moveit.py"
-Cohesion: 0.07
-Nodes (25): main(), objects(), error_name(), linear_request(), main(), pose_goal(), quaternion(), should_replan() (+17 more)
+### Community 0 - "test_planning.py"
+Cohesion: 0.15
+Nodes (11): check_limits(), compare(), cost(), planned(), dense(), points(), straight(), test_avoids_obstacle_in_gazebo() (+3 more)
 
 ### Community 1 - "left_finger"
 Cohesion: 0.22
@@ -107,8 +111,8 @@ Cohesion: 0.18
 Nodes (11): joint_4, acceleration, axis, damping, effort, effort_ungeared, friction, lower (+3 more)
 
 ### Community 3 - "Sim"
-Cohesion: 0.10
-Nodes (10): Sim, sim(), test_all_six_joints_follow_trajectory(), test_controllers_active(), test_effort_feedback_matches_gravity(), test_effort_limit_joint_4(), test_gripper(), test_position_limit() (+2 more)
+Cohesion: 0.07
+Nodes (10): duration(), Sim, test_all_six_joints_follow_trajectory(), test_controllers_active(), test_effort_feedback_matches_gravity(), test_effort_limit_joint_4(), test_gripper(), test_position_limit() (+2 more)
 
 ### Community 5 - "moveit.launch.py"
 Cohesion: 0.13
@@ -120,27 +124,27 @@ Nodes (43): arm_controller, ros__parameters, type, goal_time, joint_1, joint_2, 
 
 ### Community 7 - "PickPlace"
 Cohesion: 0.14
-Nodes (4): PickPlace, attempt(), attempt(), TaskError
+Nodes (5): main(), PickPlace, attempt(), attempt(), TaskError
 
 ### Community 8 - "sim.py"
-Cohesion: 0.07
-Nodes (11): duration(), held(), robot(), sims(), test_collision_aborts_motion(), test_holding_torque_covers_gravity(), moment(), test_holds_still() (+3 more)
+Cohesion: 0.12
+Nodes (9): held(), sims(), test_collision_aborts_motion(), test_holding_torque_covers_gravity(), moment(), test_holds_still(), test_limp_arm_falls_and_stays_in_limits(), test_objects_rest_on_table() (+1 more)
 
 ### Community 9 - "Analisis MATLAB: Kinematika, Torsi, dan Percepatan"
-Cohesion: 0.22
-Nodes (9): 1. Pose dan ruang kerja, 2. Torsi gravitasi dan payload, 3. Singularitas, 4. J4 tanpa gearbox, 5. Batas percepatan, 6. Gripper, Analisis MATLAB: Kinematika, Torsi, dan Percepatan, Cara hitungan diperiksa (+1 more)
-
-### Community 10 - "numpy"
 Cohesion: 0.07
-Nodes (24): build(), hits(), hull(), inertial(), poses(), sweep(), exact_ik(), fk() (+16 more)
+Nodes (29): 1. Pose dan ruang kerja, 2. Torsi gravitasi dan payload, 3. Singularitas, 4. J4 tanpa gearbox, 5. Batas percepatan, 6. Gripper, 7. Model dibandingkan dengan Gazebo, Analisis MATLAB: Kinematika, Torsi, dan Percepatan (+21 more)
+
+### Community 10 - "MoveIt"
+Cohesion: 0.14
+Nodes (7): from_rotation(), MoveIt, test_ik_finds_reachable_poses(), test_self_collision_matrix(), robot(), task(), Planner
 
 ### Community 11 - "phase01_verify.py"
 Cohesion: 0.15
 Nodes (6): component_poses(), walk(), fk(), relation(), rot(), tooth_count()
 
 ### Community 12 - "test_pick_place.py"
-Cohesion: 0.12
-Nodes (11): attached(), in_tool(), joints(), robot(), task(), test_grasp_holds(), test_held_cube_is_part_of_the_robot(), test_missing_cube_is_reported() (+3 more)
+Cohesion: 0.14
+Nodes (9): attached(), in_tool(), joints(), test_grasp_holds(), test_held_cube_is_part_of_the_robot(), test_missing_cube_is_reported(), test_places_cube(), test_refuses_bad_targets() (+1 more)
 
 ### Community 13 - "arm_controller"
 Cohesion: 0.14
@@ -150,17 +154,17 @@ Nodes (13): action_ns, default, joints, type, action_ns, default, joints, type (
 Cohesion: 0.12
 Nodes (16): arm, default_planner_config, longest_valid_segment_fraction, planner_configs, gripper, default_planner_config, planner_configs, planner_configs (+8 more)
 
-### Community 15 - "PHASE 01: Analisis Mekanik dan Desain 6-DOF"
-Cohesion: 0.13
-Nodes (15): 1. Ringkasan, 2. Audit repositori, 3. Struktur link dan joint asli, 4. Geometri terukur, 5. Gripper, 6. Opsi joint keenam, 7. Rantai kinematika target, 8. Parameter yang belum lengkap (+7 more)
+### Community 15 - "Cara menjalankan"
+Cohesion: 0.09
+Nodes (28): 1. Ringkasan, 2. Audit repositori, 3. Struktur link dan joint asli, 4. Geometri terukur, 5. Gripper, 6. Opsi joint keenam, 7. Rantai kinematika target, 8. Parameter yang belum lengkap (+20 more)
 
 ### Community 16 - "test_description.py"
-Cohesion: 0.24
-Nodes (7): 7. Model dibandingkan dengan Gazebo, make_urdf(), robot(), test_check_urdf(), test_j4_motor_option(), effort(), test_gazebo_loads_correct_masses()
+Cohesion: 0.21
+Nodes (7): make_urdf(), robot(), test_check_urdf(), test_j4_motor_option(), test_positive_pitch_leans_forward(), robot(), test_gazebo_loads_correct_masses()
 
 ### Community 17 - "numpy"
-Cohesion: 0.19
-Nodes (7): fk(), test_fk_matches_cad_pose(), test_gripper_is_parallel(), test_positive_pitch_leans_forward(), test_wrist_is_spherical(), test_zero_pose_is_upright(), vec()
+Cohesion: 0.27
+Nodes (6): fk(), test_fk_matches_cad_pose(), test_gripper_is_parallel(), test_wrist_is_spherical(), test_zero_pose_is_upright(), vec()
 
 ### Community 18 - "joint_2"
 Cohesion: 0.20
@@ -179,7 +183,7 @@ Cohesion: 0.22
 Nodes (9): base_link, ixx, ixy, ixz, iyy, iyz, izz, mass (+1 more)
 
 ### Community 22 - "gripper_base"
-Cohesion: 0.22
+Cohesion: 0.20
 Nodes (9): gripper_base, ixx, ixy, ixz, iyy, iyz, izz, mass (+1 more)
 
 ### Community 23 - "left_gear"
@@ -218,6 +222,10 @@ Nodes (4): arm, kinematics_solver, kinematics_solver_timeout, solve_type
 Cohesion: 0.25
 Nodes (8): Gaya jepit, Hasil uji, Masalah yang ditemukan dan diperbaiki, Menjalankan, PHASE 07: gripper dan pick-and-place, Urutan kerja, Yang ditambahkan, Yang perlu diingat
 
+### Community 32 - "laporan_phase01-07.md"
+Cohesion: 0.06
+Nodes (31): 1.1 Latar Belakang, 1.2 Rumusan Masalah, 1.3 Tujuan, 1.4 Batasan Masalah, 1.5 Manfaat, 2.1 Kinematika Maju, 2.2 Kinematika Balik dan Pergelangan Sferis, 2.3 Jacobian dan Singularitas (+23 more)
+
 ### Community 36 - "joint_1"
 Cohesion: 0.20
 Nodes (10): joint_1, acceleration, axis, damping, effort, friction, lower, upper (+2 more)
@@ -239,7 +247,7 @@ Cohesion: 0.22
 Nodes (9): link_5, ixx, ixy, ixz, iyy, iyz, izz, mass (+1 more)
 
 ### Community 41 - "right_gear"
-Cohesion: 0.20
+Cohesion: 0.22
 Nodes (9): right_gear, ixx, ixy, ixz, iyy, iyz, izz, mass (+1 more)
 
 ### Community 42 - "right_pivot"
@@ -262,27 +270,39 @@ Nodes (7): Hasil uji, Menjalankan, Pengaturan penting, PHASE 06: perencanaan ger
 Cohesion: 0.29
 Nodes (7): gripper_joint, damping, effort, friction, lower, upper, velocity
 
-### Community 47 - "PHASE 04: ros2_control"
-Cohesion: 0.33
-Nodes (6): Batas, Hasil uji, Menjalankan, PHASE 04: ros2_control, Struktur, Yang perlu diingat
+### Community 47 - "quaternion"
+Cohesion: 0.13
+Nodes (12): error_name(), linear_request(), main(), pose_goal(), quaternion(), should_replan(), stamped(), test_gripper_through_moveit() (+4 more)
+
+### Community 52 - "test_moveit.py"
+Cohesion: 0.21
+Nodes (9): exact_ik(), fk(), matrix(), pose_error(), rotation(), test_exact_ik_and_grasp_range(), test_fk_matches_model(), test_moves_to_pose_in_gazebo() (+1 more)
+
+### Community 53 - "build_meshes.py"
+Cohesion: 0.17
+Nodes (6): build(), hits(), hull(), inertial(), poses(), sweep()
+
+### Community 54 - "6-DOF-ARM"
+Cohesion: 0.25
+Nodes (8): 6-DOF-ARM, Cara kerjanya, Kemampuan, Lisensi, Mencoba sendiri, Mengenal robotnya, Perhitungannya, Perkembangan
 
 ## Knowledge Gaps
-- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `PHASE 01: Analisis Mekanik dan Desain 6-DOF` connect `PHASE 01: Analisis Mekanik dan Desain 6-DOF` to `README.md`?**
-  _High betweenness centrality (0.074) - this node is a cross-community bridge._
+- **Why does `moveit()` connect `Cara menjalankan` to `MoveIt`, `test_moveit.py`?**
+  _High betweenness centrality (0.083) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Sim` (e.g. with `sim()` and `test_effort_limit_joint_4()`) actually correct?**
   _`Sim` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **Should `test_moveit.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.06682692307692308 - nodes in this community are weakly interconnected._
-- **Why does `moveit()` connect `numpy` to `PHASE 01: Analisis Mekanik dan Desain 6-DOF`?**
-  _High betweenness centrality (0.074) - this node is a cross-community bridge._
+- **Should `Sim` be split into smaller, more focused modules?**
+  _Cohesion score 0.07088989441930618 - nodes in this community are weakly interconnected._
+- **Why does `test_j4_motor_option()` connect `test_description.py` to `Analisis MATLAB: Kinematika, Torsi, dan Percepatan`?**
+  _High betweenness centrality (0.058) - this node is a cross-community bridge._
 - **Are the 12 inferred relationships involving `quaternion()` (e.g. with `.go()` and `test_exact_ik_and_grasp_range()`) actually correct?**
   _`quaternion()` has 12 INFERRED edges - model-reasoned connections that need verification._
-- **Should `Sim` be split into smaller, more focused modules?**
-  _Cohesion score 0.10384615384615385 - nodes in this community are weakly interconnected._
-- **Why does `9. Risiko dan acceptance criteria` connect `PHASE 01: Analisis Mekanik dan Desain 6-DOF` to `numpy`?**
-  _High betweenness centrality (0.073) - this node is a cross-community bridge._
+- **Should `moveit.launch.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.13 - nodes in this community are weakly interconnected._
+- **Are the 2 inferred relationships involving `TaskError` (e.g. with `test_missing_cube_is_reported()` and `test_refuses_bad_targets()`) actually correct?**
+  _`TaskError` has 2 INFERRED edges - model-reasoned connections that need verification._

@@ -25,6 +25,35 @@ Skrip ini berjalan di Octave dan di MATLAB (Windows), dengan temuan yang sama. B
 
 Label: [HIT] dihitung, [UJI] diukur di Gazebo, [EST] asumsi. Semua massa, gesekan, dan redaman masih [EST], jadi hasil di bawah ikut berubah bila robot fisik sudah ditimbang dan diukur.
 
+## Animasi 3D kinematika
+
+![Animasi kinematika Moveo](img/matlab/animasi_moveo.gif)
+
+Skrip: [`matlab/animasi_moveo.m`](../matlab/animasi_moveo.m). Bentuk robotnya dari mesh CAD yang juga dipakai Gazebo. Keenam joint digerakkan satu per satu, lalu robot mengambil dan memindahkan kubus.
+
+```matlab
+cd matlab
+animasi_moveo                % tampilkan
+animasi_moveo('simpan')      % simpan juga sebagai matlab/animasi_moveo.mp4
+```
+
+Tidak perlu toolbox. Setiap kali dijalankan, skrip memeriksa tabel DH terhadap `joints.yaml` dan kinematika balik terhadap kinematika maju pada 200 pose acak, lalu mencetak tabelnya:
+
+| i | θ | d [mm] | a [mm] | α |
+|---|---|---|---|---|
+| 1 | q1 | 231,5 | 0 | −90° |
+| 2 | q2 − 90° | 0 | 221,12 | 0° |
+| 3 | q3 + 90° | 0 | 0 | +90° |
+| 4 | q4 | 223,0 | 0 | −90° |
+| 5 | q5 | 0 | 0 | +90° |
+| 6 | q6 | 86,0 (sampai `tool0`) | 0 | 0° |
+
+Ini DH standar. Untuk gripper tegak ke bawah dipakai kinematika balik analitik dengan siku ke atas dan J5 positif.
+
+**Animasi ini murni kinematika.** Kubus mengikuti gripper karena diprogram begitu. Gaya jepit, gravitasi, dan tabrakan disimulasikan di [Gazebo](phase07_pick_and_place.md).
+
+GIF di atas dirender dengan GNU Octave. Skripnya memakai fungsi dasar MATLAB, tetapi belum diuji di MATLAB Windows.
+
 ## Temuan utama
 
 | Temuan [HIT] | Akibat |

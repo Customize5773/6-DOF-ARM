@@ -4,3 +4,4 @@ moveo_ros2_ws/log/
 __pycache__/
 .pytest_cache/
 moveo_ros2_ws/.jazzy/
+matlab/animasi_moveo.mp4
