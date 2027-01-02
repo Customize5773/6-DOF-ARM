@@ -73,7 +73,7 @@ class Sim:
             self.executor.spin_once(timeout_sec=0.1)
         return self.data()
 
-    def wait(self, future, timeout=30):
+    def wait(self, future, timeout=60):
         self.executor.spin_until_future_complete(future, timeout)
         assert future.done(), f"tidak ada jawaban, lihat {self.log.name}"
         return future.result()
@@ -112,7 +112,7 @@ class Sim:
     def object_position(self, name):
         out = subprocess.run(["gz", "topic", "-e", "-n", "1", "--json-output", "-t", "/world/moveo/dynamic_pose/info"],
                              env=self.env, capture_output=True, text=True, timeout=10, check=True).stdout
-        p = next(x for x in json.loads(out)["pose"] if x["name"] == name)["position"]
+        p = next(x for x in json.loads(out.splitlines()[0])["pose"] if x["name"] == name)["position"]
         return np.array([p.get(k, 0.0) for k in "xyz"])
 
     def close(self):

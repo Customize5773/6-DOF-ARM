@@ -9,6 +9,8 @@ from launch.substitutions import Command, LaunchConfiguration, PythonExpression
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 
+OBJECTS = ["cube", "cylinder"]
+
 
 def generate_launch_description():
     share = Path(get_package_share_directory("moveo_gazebo"))
@@ -38,6 +40,10 @@ def generate_launch_description():
         Node(package="ros_gz_sim", executable="create", arguments=["-topic", "robot_description", "-name", "moveo"]),
         Node(package="ros_gz_bridge", executable="parameter_bridge", parameters=[sim_time],
              arguments=["/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock"]),
+        # Posisi benda sebagai /objects/<nama>/pose
+        Node(package="ros_gz_bridge", executable="parameter_bridge", name="object_bridge", parameters=[sim_time],
+             arguments=[f"/model/{name}/pose@geometry_msgs/msg/PoseStamped[gz.msgs.Pose" for name in OBJECTS],
+             remappings=[(f"/model/{name}/pose", f"/objects/{name}/pose") for name in OBJECTS]),
         # tanpa controller, /joint_states datang langsung dari Gazebo
         Node(package="ros_gz_bridge", executable="parameter_bridge", name="joint_state_bridge", parameters=[sim_time],
              arguments=["/moveo/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model"],

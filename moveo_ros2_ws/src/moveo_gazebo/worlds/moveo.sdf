@@ -55,6 +55,12 @@
 
     <!-- Kubus 30 mm, 30 g -->
     <model name="cube">
+      <!-- Posisi benda untuk ROS, di robot fisik digantikan kamera -->
+      <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+        <publish_link_pose>false</publish_link_pose>
+        <publish_model_pose>true</publish_model_pose>
+        <update_frequency>20</update_frequency>
+      </plugin>
       <pose>0 0.388 0.0551 0 0 0</pose>
       <link name="link">
         <inertial>
@@ -74,6 +80,12 @@
 
     <!-- Silinder diameter 30 mm, tinggi 50 mm, 40 g -->
     <model name="cylinder">
+      <!-- Posisi benda untuk ROS, di robot fisik digantikan kamera -->
+      <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+        <publish_link_pose>false</publish_link_pose>
+        <publish_model_pose>true</publish_model_pose>
+        <update_frequency>20</update_frequency>
+      </plugin>
       <pose>0.13 0.366 0.0651 0 0 0</pose>
       <link name="link">
         <inertial>

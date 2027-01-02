@@ -46,7 +46,7 @@ Angka ini statis, dicari dengan optimasi atas semua joint, dan tanpa beban di gr
 
 Tanpa penggerak, lengan jatuh. Saat phase ini dikerjakan, joint ditahan plugin sementara. Sejak [PHASE 04](phase04_ros2_control.md) penggeraknya `gz_ros2_control`. Argumen `control:=false` menjalankan robot tanpa penggerak.
 
-DART tidak mendukung joint mimic. Saat robot di-spawn, log menampilkan `[Err] ... does not support mimic constraints`. Pesan ini **sudah diantisipasi**: keenam joint gripper digerakkan dengan perintah yang sama. Akibatnya tiap joint gripper punya torsi 1,27 N·m sendiri, sehingga gaya jepit di simulasi **belum realistis**. Ini harus dibereskan sebelum PHASE 07.
+DART tidak mendukung joint mimic. Saat robot di-spawn, log menampilkan `[Err] ... does not support mimic constraints`. Pesan ini **sudah diantisipasi**: keenam joint gripper digerakkan dengan perintah yang sama. Akibatnya tiap joint gripper punya torsi 1,27 N·m sendiri, sehingga mekanismenya berbeda dari gripper asli. Gaya jepitnya diukur di [PHASE 07](phase07_pick_and_place.md): sekitar 15 N per jari pada kubus 30 mm, dengan nilai ideal 17,1 N.
 
 ## Self-collision
 

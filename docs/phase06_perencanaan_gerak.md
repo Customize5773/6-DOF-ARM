@@ -83,7 +83,7 @@ Uji otomatis semua paket: `docker/moveo.sh test`.
 | Empat gerak memutari tiang di Gazebo | Tiang tidak bergeser (di bawah 0,5 mm) | ✅ |
 | Pembanding: gerak joint langsung tanpa MoveIt | Menabrak tiang | ✅ |
 | Uji PHASE 02–05 | Semua lulus | ✅ |
-| Perintah di atas dengan jendela Gazebo, dijalankan pengguna | | Menunggu |
+| Perintah di atas dengan jendela Gazebo, dijalankan pengguna | Tiang tetap berdiri | ✅ |
 
 ## Rencana dibanding gerak nyata
 

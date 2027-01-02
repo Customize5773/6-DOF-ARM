@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "moveo_ros2_ws/src/moveo_control/config/controllers.yaml": {
-    "mtime": 1798494218.1312773,
-    "seen": 1798841795.234483,
-    "ast_hash": "bd2c338c3fb6b6095107ae39f4748b10",
+    "mtime": 1798859493.5495908,
+    "seen": 1798863324.6018257,
+    "ast_hash": "eca88484d6c7af50d97b89083b433001",
     "semantic_hash": ""
   },
   "moveo_ros2_ws/src/moveo_control/launch/controllers.launch.py": {
@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "moveo_ros2_ws/src/moveo_gazebo/launch/sim.launch.py": {
-    "mtime": 1798493494.9976459,
-    "seen": 1798841795.2344985,
-    "ast_hash": "dde6dca9f136c19422cbd844bfa5a0ca",
+    "mtime": 1798859493.5525908,
+    "seen": 1798863324.6018846,
+    "ast_hash": "42c0e1918a8671ec67f8663b20d9c142",
     "semantic_hash": ""
   },
   "moveo_ros2_ws/src/moveo_gazebo/test/record_motion.py": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "moveo_ros2_ws/src/moveo_gazebo/test/sim.py": {
-    "mtime": 1798841085.4519465,
-    "seen": 1798841795.2345035,
-    "ast_hash": "6ab93b8433e5e9c3671de1da8f6d6a3f",
+    "mtime": 1798860107.0284243,
+    "seen": 1798863324.6019008,
+    "ast_hash": "f5836b7db7bd2f72daac49a35f7fdb39",
     "semantic_hash": ""
   },
   "moveo_ros2_ws/src/moveo_gazebo/test/test_control.py": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798855950.391203,
-    "seen": 1798856101.8833182,
-    "ast_hash": "76b74633e2a80afa6e779f447980e92c",
+    "mtime": 1798863319.1533234,
+    "seen": 1798863324.601998,
+    "ast_hash": "f1c7ffe67d66a48eddd15a5129455ec7",
     "semantic_hash": ""
   },
   "Running.md": {
@@ -162,15 +162,15 @@
     "semantic_hash": ""
   },
   "docs/phase03_gazebo.md": {
-    "mtime": 1798493910.8224895,
-    "seen": 1798841795.234533,
-    "ast_hash": "0685e1df0c62001950dececce8f29d0c",
+    "mtime": 1798863319.1543233,
+    "seen": 1798863324.6020284,
+    "ast_hash": "3a1f25f06ef577d9f0bffa70aa6a54aa",
     "semantic_hash": ""
   },
   "docs/phase04_ros2_control.md": {
-    "mtime": 1798495322.4155223,
-    "seen": 1798841795.234535,
-    "ast_hash": "5207a81f317a850e092f2105886c636e",
+    "mtime": 1798861856.4479337,
+    "seen": 1798863324.6020334,
+    "ast_hash": "829cb0b8a399099722f3f1b684727dc0",
     "semantic_hash": ""
   },
   "docs/phase05_moveit.md": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "moveo_ros2_ws/src/moveo_moveit_config/CMakeLists.txt": {
-    "mtime": 1798854876.019163,
-    "seen": 1798856101.8833354,
-    "ast_hash": "a70f9e66c94603b96e3936be9b96f51a",
+    "mtime": 1798863187.56139,
+    "seen": 1798863324.6020792,
+    "ast_hash": "b54d3dce01bef5a667c1f176b7ce2b36",
     "semantic_hash": ""
   },
   "docs/img/matlab/01_pose.png": {
@@ -300,21 +300,45 @@
     "semantic_hash": ""
   },
   "moveo_ros2_ws/src/moveo_moveit_config/test/test_planning.py": {
-    "mtime": 1798855812.317273,
-    "seen": 1798856101.883315,
-    "ast_hash": "3644cc5a3d6fe211e6ec9a5b95ee05c9",
+    "mtime": 1798856740.3406832,
+    "seen": 1798863324.601984,
+    "ast_hash": "fdbd8a76575a6f5cf4aaa2f2c51742c1",
     "semantic_hash": ""
   },
   "docs/phase06_perencanaan_gerak.md": {
-    "mtime": 1798855950.3702037,
-    "seen": 1798856101.8833296,
-    "ast_hash": "ebc4d87b47c27856f9c05efe72961e6b",
+    "mtime": 1798861856.4459338,
+    "seen": 1798863324.6020458,
+    "ast_hash": "da3dffa2d1a0e683d57dc15d9e817154",
     "semantic_hash": ""
   },
   "docs/img/phase06_planning_scene.png": {
     "mtime": 1798855997.8958406,
     "seen": 1798856101.8833566,
     "ast_hash": "b7d40eee6f8f24a3a10e2cb839d38fcb",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_moveit_config/scripts/pick_place.py": {
+    "mtime": 1798861416.9972088,
+    "seen": 1798863324.601961,
+    "ast_hash": "e5caae0f5bc5b0af22c930491bae0083",
+    "semantic_hash": ""
+  },
+  "moveo_ros2_ws/src/moveo_moveit_config/test/test_pick_place.py": {
+    "mtime": 1798861416.9982088,
+    "seen": 1798863324.6019766,
+    "ast_hash": "9023cc4210db5997d698d2c0d1b2efed",
+    "semantic_hash": ""
+  },
+  "docs/phase07_pick_and_place.md": {
+    "mtime": 1798863319.1543233,
+    "seen": 1798863324.6020517,
+    "ast_hash": "121ad9dff8a6a91daca4e487fbe1ffcf",
+    "semantic_hash": ""
+  },
+  "docs/img/phase07_pick_place.png": {
+    "mtime": 1798862593.5688024,
+    "seen": 1798863324.602185,
+    "ast_hash": "59d2a8dabaad3228cb7edc29f782bcf1",
     "semantic_hash": ""
   }
 }

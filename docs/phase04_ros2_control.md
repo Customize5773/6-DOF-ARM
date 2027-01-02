@@ -94,5 +94,5 @@ Uji otomatis: `docker/moveo.sh test`.
 - **Abaikan `effort` pada jawaban action gripper.** Nilainya bisa ngawur, misalnya 1,3·10²¹³. Pakai `/joint_states`.
 - **`effort` di `/joint_states` bukan torsi motor penuh.** Perbandingan dengan model MATLAB menunjukkan isinya hanya gravitasi + Coriolis. Percepatan, gesekan, dan redaman tidak ikut.
 - **Lengan tertinggal sekitar 20 ms dari trajectory.** Jeda ini sama untuk semua joint, jadi bentuk lintasannya terjaga. Menaikkan `position_proportional_gain` plugin Gazebo memang memperkecilnya, tetapi memunculkan sentakan sampai 1,4× batas kecepatan. Pemicunya siklus controller yang tidak rata (0–4 ms, seharusnya 2 ms) karena waktu simulasi dikirim lewat topic `/clock` [UJI]. Jadi nilai bawaan 0,1 dipertahankan.
-- **Gaya jepit masih belum realistis.** Tiap joint gripper mengikuti `gripper_joint` dengan torsi 1,27 N·m sendiri-sendiri. Ini urusan PHASE 07, dengan pembanding 17 N per jari dari analisis MATLAB.
+- **Mekanisme jepit berbeda dari gripper asli.** Tiap joint gripper mengikuti `gripper_joint` dengan torsi 1,27 N·m sendiri-sendiri. Gaya jepitnya diukur di [PHASE 07](phase07_pick_and_place.md).
 - **Batas percepatan hanya untuk simulasi:** dihitung dari torsi tahan dan tanpa beban. Dengan benda di gripper, J5 yang paling dulu kewalahan.
